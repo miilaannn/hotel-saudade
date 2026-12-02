@@ -185,7 +185,7 @@ fr:{bad:["Raté mamie !","Faut mettre les lunettes, mamie ?","C’est l’arthro
 en:{bad:["Missed, granny!","Need your reading glasses, granny?","Is the arthritis making you miss?","Come on granny, focus.","Shall I call the nurse?","Even at your age, that should be quicker…"],good:["Nice one, cougar!","Not bad for an old-timer!","Experience pays off, granny!","The cougar still has reflexes!","Respect your elders!"],win:"Well done, cougar, you’re free!",opt:"Teasing mode",optD:"Little jabs about your age"},
 pt:{bad:["Falhaste, avó!","Precisas dos óculos, avózinha?","É o reumático que te faz falhar?","Vá lá, avó, concentra-te.","Queres que chame a enfermeira?","Mesmo com a tua idade, devia ser mais rápido…"],good:["Boa, papa-anjos!","Nada mal para uma cota!","A experiência compensa, avó!","A papa-anjos ainda tem reflexos!","Respeitinho às mais velhas!"],win:"Boa, papa-anjos, estás livre!",opt:"Modo provocação",optD:"Bocas sobre a tua idade"}};
 let lastTease="";
-function tease(k){if(!S.tease)return;const l=TEASE[S.lang][k];let s;do{s=l[rnd(l.length)]}while(s===lastTease&&l.length>1);lastTease=s;toast(s)}
+function tease(k){const l=TEASE[S.lang][k];let s;do{s=l[rnd(l.length)]}while(s===lastTease&&l.length>1);lastTease=s;toast(s)}
 const MORSE={1:".----",2:"..---",3:"...--",4:"....-",5:".....",6:"-....",7:"--...",8:"---..",9:"----.",0:"-----"};
 const mc=s=>s.replace(/\./g,"·").replace(/-/g,"−");
 // [name, room, arrival day, departure day (0 = none, negative = crossed out), staff]
@@ -389,7 +389,6 @@ function viewStart(){
   return '<section class="start"><div class="pic">'+facade(false)+"</div><h1>"+t("title")+'</h1><p class="lede">'+t("tagline")+"</p>"
   +(going?'<button class="btn pri wide" data-act="cont">'+t("cont")+" · "+t(S.lvl)+" · "+fmt(elapsed())+'</button><p class="or">'+t("newg")+"</p>":"")
   +'<fieldset class="lv"><legend>'+t("lvl")+"</legend>"+["easy","normal","hard"].map(v=>'<button class="opt" data-act="lvl" data-v="'+v+'" aria-pressed="'+(pick===v)+'"><b>'+t(v)+"</b><small>"+t("d_"+v)+"</small></button>").join("")+"</fieldset>"
-  +'<button class="opt" style="width:100%;margin-bottom:6px" data-act="teaseT" aria-pressed="'+teasePick+'"><b>'+TEASE[S.lang].opt+" · "+(teasePick?"ON":"OFF")+"</b><small>"+TEASE[S.lang].optD+"</small></button>"
   +'<button class="btn '+(going?"":"pri ")+'wide" data-act="start">'+t("start")+'</button><p class="small">♫ '+t("sound")+"</p></section>";
 }
 function viewScene(){
@@ -398,7 +397,7 @@ function viewScene(){
   +'<div class="scene">'+SCENES[S.scene]()+'</div><p class="tap">'+t("tap")+"</p>"+bag()+"</section>";
 }
 function viewWin(){
-  return '<section class="win"><div class="pic">'+facade(true)+"</div><h1>"+t("win")+'</h1>'+(S.tease?'<p class="lede" style="color:var(--brass);font-weight:600">'+TEASE[S.lang].win+"</p>":"")+'<p class="lede">'+t("winText").replace("{t}",fmt(elapsed())).replace("{h}",S.used)+"</p>"+letter(t("epilogue")).replace('<p class="sig">— A.</p>',"")+"<p>"+t(S.lvl)+'</p><button class="btn pri wide" data-act="again">'+t("again")+"</button></section>";
+  return '<section class="win"><div class="pic">'+facade(true)+"</div><h1>"+t("win")+'</h1>'+'<p class="lede" style="color:var(--brass);font-weight:600">'+TEASE[S.lang].win+"</p>"+'<p class="lede">'+t("winText").replace("{t}",fmt(elapsed())).replace("{h}",S.used)+"</p>"+letter(t("epilogue")).replace('<p class="sig">— A.</p>',"")+"<p>"+t(S.lvl)+'</p><button class="btn pri wide" data-act="again">'+t("again")+"</button></section>";
 }
 
 /* ---------- sheets ---------- */
@@ -671,7 +670,6 @@ document.addEventListener("click",e=>{
   if(a==="lang"){S.lang=v;save();render()}
   else if(a==="snd"){S.snd=!S.snd;save();ambient(S.snd&&S.view!=="start");render()}
   else if(a==="lvl"){pick=v;render()}
-  else if(a==="teaseT"){teasePick=!teasePick;if(S.start&&!S.end){S.tease=teasePick;save()}render()}
   else if(a==="start"){const l=S.lang,s=S.snd;S=fresh(l);S.snd=s;S.lvl=pick;S.tease=teasePick;S.start=Date.now();S.view="scene";sheet=null;save();if(S.snd)ambient(true);render(true);window.scrollTo(0,0)}
   else if(a==="cont"){S.view="scene";if(S.snd)ambient(true);render(true)}
   else if(a==="spot")spot(v);
