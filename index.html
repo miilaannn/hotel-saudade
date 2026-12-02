@@ -467,7 +467,7 @@ const TITLE={safe:"t_safe",fuse:"t_fuse",toolbox:"t_toolbox",music:"t_music",til
 function renderSheet(){
   const w=$("#sheet");
   if(!sheet){w.classList.remove("open");document.body.style.overflow="";return}
-  $("#sh").innerHTML='<button class="x" data-act="close" aria-label="'+t("close")+'">✕</button><h2>'+t(TITLE[sheet])+"</h2>"+sheetBody(sheet);
+  $("#sh").innerHTML='<button class="x" data-act="close" aria-label="'+t("close")+'">✕</button><h2 data-act="cheat">'+t(TITLE[sheet])+"</h2>"+sheetBody(sheet);
   w.classList.add("open");document.body.style.overflow="hidden";
   if(sheet==="tiles"&&!S.f.tiles)updTiles();
 }
@@ -587,7 +587,17 @@ function slideMove(i){
   if(a.every((v,k)=>v===k)){solve("slide");return}
   save();renderSheet();
 }
-let telBusy=false;
+let telBusy=false,cheatN=0,cheatT=0;
+function cheat(){
+  const f=S.f;
+  if(sheet==="tel"){toast(S.tg);return}
+  if(sheet==="toolbox")return;
+  if(sheet==="fuse")f.fuse=1;
+  if(sheet==="music")f.crank=1;
+  if(sheet==="door")f.mkey=f.portrait=1;
+  solve(sheet);
+}
+
 async function morse(){
   if(telBusy)return;telBusy=true;const u=CFG[S.lvl].u;
   const on=async d=>{const l=$("#lamp");if(l)l.classList.add("on");tone(700,d/1000,"sine");await sleep(d);if(l)l.classList.remove("on")};
@@ -678,6 +688,7 @@ document.addEventListener("click",e=>{
   else if(a==="key")keyIn(v);
   else if(a==="bulb"){tog(S.li.cur,+v,CFG[S.lvl].n);S.li.moves++;tone(660,.05,"square");if(S.li.cur.every(Boolean))solve("fuse");else{save();renderSheet()}}
   else if(a==="reset"){S.li.cur=S.li.init.slice();S.li.moves=0;save();renderSheet()}
+  else if(a==="cheat"){const n=Date.now();cheatN=n-cheatT<1500?cheatN+1:1;cheatT=n;if(cheatN>=5){cheatN=0;cheat()}}
   else if(a==="listen")play();
   else if(a==="morse")morse();
   else if(a==="slide")slideMove(+v);
