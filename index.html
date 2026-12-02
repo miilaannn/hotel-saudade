@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hotel Saudade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Limelight&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: hushed and a little eerie, tender underneath: a ghost story told in letters
+   IDEA: a point-and-click visit of an abandoned Lisbon hotel; every room is an illustrated scene
+   PICTURE: each scene is a tappable SVG diorama; puzzles open as close-up sheets
+   COLOUR and TYPE: bottle-green night, tarnished brass, azulejo blue, wine salon; Limelight, Spectral, Caveat for Amélia
+   LAYOUT: phone first single column; scene on top, bag and notebook below; sheets slide up */
+:root{color-scheme:dark;--bg:#0e1c19;--card:#16302b;--line:#3b5a52;--ink:#efe6d2;--dim:#b9b09a;--brass:#d2ad5f;--blue:#4a7cc4;--red:#c9483f;--ok:#7fbf8e;--paper:#efe6d2;--pen:#2a2418}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg) repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 26px,transparent 26px 52px);color:var(--ink);font:17px/1.55 Spectral,Georgia,serif;overflow-x:clip;min-height:100vh;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,.hs:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px max(4vw,12px);background:rgba(14,28,25,.95);border-bottom:1px solid #1f3a34}
+.tl{display:flex;gap:6px}
+.tl button{min-width:44px;min-height:40px;border-radius:99px;border:1px solid var(--line);background:transparent;font-weight:600;font-size:14px;padding:0 8px}
+.tl button[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#1a1408}
+.stats{display:flex;gap:12px;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats b{color:var(--ink)}
+main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 56px}
+main.fade{animation:fade .4s ease}
+@keyframes fade{from{opacity:0}}
+h1,h2{font-family:Limelight,Georgia,serif;font-weight:400;color:var(--brass);line-height:1.05;text-wrap:balance;margin:.3em 0 .25em}
+h1{font-size:clamp(40px,11vw,56px);text-align:center}
+h2{font-size:30px}
+.lede{color:var(--dim);margin:0 0 16px}
+.start .lede{text-align:center;font-style:italic}
+.small{font-size:14px;color:var(--dim);text-align:center;margin:6px 0 0}
+.pic svg{display:block;width:100%;height:auto;max-height:44vh}
+.btn{min-height:50px;padding:0 20px;border-radius:12px;border:1px solid var(--brass);background:transparent;font-weight:600}
+.btn.pri{background:var(--brass);color:#1a1408}
+.btn:disabled{opacity:.45;cursor:default}
+.wide{width:100%;margin-top:10px}
+.lv{border:0;padding:0;margin:18px 0 6px;display:grid;gap:10px}
+.lv legend{color:var(--dim);margin-bottom:8px;font-size:15px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:58px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-align:left}
+.opt small{color:var(--dim);font-size:14px;text-align:right}
+.opt[aria-pressed=true]{border-color:var(--brass);box-shadow:inset 0 0 0 1px var(--brass);background:#1f3a2f}
+.or{text-align:center;color:var(--dim);font-size:14px;margin:18px 0 0}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.obj{margin:0 0 12px;padding:8px 12px;border-radius:10px;background:#16302b;border-left:3px solid var(--brass);font-size:15px}
+.obj b{color:var(--brass);font-weight:600}
+.scene svg{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.55);background:#081110}
+.hs{cursor:pointer;transition:filter .15s}
+.hs:hover{filter:brightness(1.3)}
+.lbl{font:600 14px Spectral,Georgia,serif;fill:#efe6d2;paint-order:stroke;stroke:#081110;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.dot{fill:none;stroke:#f6dc98;stroke-width:2.5;pointer-events:none;transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.9);opacity:0}}
+.tap{font-size:14px;color:var(--dim);text-align:center;margin:8px 0 0;font-style:italic}
+.bag{display:grid;gap:14px;margin-top:18px}
+@media(min-width:640px){.bag{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.inv{background:#16302b;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.inv h3,.nb h3{margin:0 0 6px;font-size:15px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 8px;border-radius:99px;background:#24403a;font-size:15px}
+.chip svg{width:22px;height:22px;color:var(--brass)}
+.e{font-style:italic;opacity:.7;font-size:15px}
+.nb{background:var(--paper) repeating-linear-gradient(transparent 0 29px,rgba(74,124,196,.25) 29px 30px);color:var(--pen);border-radius:4px;padding:12px 16px 14px;transform:rotate(-.5deg);box-shadow:0 8px 18px rgba(0,0,0,.4)}
+.nb p{margin:0;font-size:20px;line-height:30px}
+.ic{width:1.15em;height:1.15em;vertical-align:-.22em;display:inline-block}
+#sheet{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center;background:rgba(3,8,7,.72)}
+#sheet.open{display:flex;animation:fade .2s}
+.sh{position:relative;width:100%;max-width:580px;max-height:92vh;overflow:auto;background:#132723;border-top:2px solid var(--brass);border-radius:18px 18px 0 0;padding:14px 18px 30px;animation:up .28s ease}
+@media(min-width:700px){#sheet{align-items:center}.sh{border-radius:18px;border:2px solid var(--brass)}}
+@keyframes up{from{transform:translateY(40px)}}
+.x{position:absolute;right:10px;top:8px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;font-size:22px;color:var(--dim)}
+.sh h2{margin:4px 44px 10px 0;font-size:28px}
+.ledger{background:var(--paper);color:var(--pen);border-radius:4px;padding:12px 12px 14px;box-shadow:0 8px 18px rgba(0,0,0,.4)}
+.ledger h3{margin:0 0 8px;font-size:15px;font-weight:600;text-align:center}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;font-weight:600;border-bottom:2px solid #8a7b5e;padding:4px 6px}
+td{padding:6px;border-bottom:1px solid rgba(42,36,24,.18);white-space:nowrap}
+td:first-child{white-space:normal}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+s{color:#8a2a22}
+.ledger small{display:block;margin-top:6px;font-size:13px}
+.letter{margin:14px 0;padding:14px 18px;background:#f4ecd8 linear-gradient(#f4ecd8,#e9dcbc);color:#3a2a1a;border-radius:3px;font:500 23px/1.25 Caveat,cursive;transform:rotate(-.8deg);box-shadow:0 8px 18px rgba(0,0,0,.45)}
+.letter p{margin:0 0 6px}
+.letter .sig{text-align:right;font-weight:700}
+.paper{background:var(--paper);color:var(--pen);padding:16px;border-radius:4px;transform:rotate(.6deg);box-shadow:0 8px 18px rgba(0,0,0,.4);text-align:center;margin:14px 0}
+.paper p{margin:0 0 6px}
+.frag{font-size:30px;font-weight:600}
+.paper small{opacity:.7}
+.item{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0;font-weight:600;color:var(--brass)}
+.item svg{width:34px;height:34px}
+.pad{max-width:300px;margin:18px auto 6px;background:#1b2f2b;border:2px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 10px 22px rgba(0,0,0,.45)}
+.disp{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+.disp span{width:42px;height:54px;border-radius:6px;background:#081110;color:#9ef0b4;font:600 30px/54px Spectral,Georgia,serif;text-align:center;box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
+.disp.bad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.keys button{height:56px;border-radius:10px;border:1px solid #4a6a62;background:#24403a;font-weight:600;font-size:22px}
+.keys button:active{background:#2f5149}
+.keys .okk{background:var(--brass);color:#1a1408;border-color:var(--brass)}
+.panel{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px;max-width:330px;margin:16px auto 10px;padding:14px;background:#081110;border-radius:14px;border:2px solid var(--line)}
+.bulb{aspect-ratio:1;border-radius:50%;border:2px solid #31443f;background:radial-gradient(circle at 35% 30%,#3a4744,#121a18);min-height:40px;transition:background .15s,box-shadow .15s}
+.bulb.on{background:radial-gradient(circle at 40% 35%,#fff6d0,#f2c35a 55%,#b9791f);box-shadow:0 0 18px rgba(242,195,90,.55);border-color:#f2c35a}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;max-width:330px;margin:0 auto}
+.mbox{max-width:330px;margin:16px auto 10px;padding:18px;border-radius:14px;background:linear-gradient(160deg,#5a3b28,#2e1d12);box-shadow:inset 0 0 0 3px rgba(210,173,95,.4),0 10px 22px rgba(0,0,0,.5)}
+.simon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.sk{aspect-ratio:1.2;border-radius:16px;border:0;opacity:.45;transition:opacity .08s,transform .08s,box-shadow .08s}
+.s0{background:var(--blue);color:var(--blue)}.s1{background:var(--brass);color:var(--brass)}.s2{background:var(--red);color:var(--red)}.s3{background:#4f9a6b;color:#4f9a6b}
+.sk.on{opacity:1;transform:scale(.95);box-shadow:0 0 26px currentColor}
+.tiles{display:grid;grid-template-columns:26px repeat(var(--n),minmax(0,1fr)) 26px;gap:4px;max-width:360px;margin:16px auto 8px;padding:12px 6px;background:linear-gradient(160deg,#5a3b28,#2e1d12);border-radius:12px;box-shadow:inset 0 0 0 3px rgba(210,173,95,.45)}
+.tile{aspect-ratio:1;padding:0;border:0;background:none;border-radius:3px;overflow:hidden}
+.tile svg{display:block;width:100%;height:100%;transition:transform .2s ease}
+.pp{stroke:#2f5fa8;stroke-width:20;fill:none}
+.pc{fill:#2f5fa8}
+.tile.lit .pp{stroke:#c9962e}.tile.lit .pc{fill:#c9962e}
+.arr{align-self:center;justify-self:center;color:var(--brass);font-size:22px;line-height:1}
+.hints{margin-top:18px;display:grid;gap:10px}
+.hint{margin:0;padding:10px 14px;border-radius:10px;background:#1b2f2b;border-left:3px solid var(--blue);font-size:16px}
+.msg{min-height:1.6em;text-align:center;font-weight:600;color:var(--brass);margin:10px 0 0}
+.plaque{margin:6px 0 14px;padding:14px 16px;border-radius:6px;background:linear-gradient(135deg,#e6c983,#a9853f 55%,#dcbb70);color:#231a08;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+.plaque small{font-size:13px;opacity:.75}
+.plaque p{font-style:italic;font-size:19px;margin:4px 0;font-weight:600}
+.ics{display:flex;justify-content:center;gap:16px;font-size:26px;margin-top:6px}
+.win{text-align:center}
+.win .lede{font-size:19px;color:var(--ink)}
+.tg{display:flex;align-items:center;justify-content:center;gap:18px;margin:16px 0}
+.lamp{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#5a3a2a,#1e120c);border:3px solid #8c7440;transition:background .04s,box-shadow .04s}
+.lamp.on{background:radial-gradient(circle at 40% 35%,#fff3c4,#f2a43a);box-shadow:0 0 30px #f2a43a}
+.chart{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;background:var(--paper);color:var(--pen);padding:12px 16px;border-radius:4px;font-size:17px;box-shadow:0 8px 18px rgba(0,0,0,.4)}
+.chart h3{grid-column:1/-1;margin:0 0 4px;font-size:15px}
+.chart span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.chart b{display:inline-block;width:1.4em}
+.mc{letter-spacing:.18em;font-weight:600}
+.tape{margin:12px 0;padding:8px 12px;background:#f4ecd8;color:#3a2a1a;border-radius:3px;font-size:20px;text-align:center;letter-spacing:.12em;overflow-wrap:anywhere}
+.recipe{background:#f4ecd8;color:#3a2a1a;border-radius:4px;padding:12px 14px;box-shadow:0 8px 18px rgba(0,0,0,.4);display:grid;gap:8px}
+.eq{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font:700 24px Caveat,cursive}
+.eq svg{width:38px;height:38px}
+.eq.q{border-top:2px dashed #b8a47a;padding-top:8px;color:#8a2a22}
+.hist{display:grid;gap:6px;max-width:330px;margin:12px auto 0}
+.hrow{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;border-radius:8px;background:#1b2f2b;font-variant-numeric:tabular-nums}
+.hrow b{letter-spacing:.3em;font-size:20px}
+.hrow span{color:var(--brass);letter-spacing:.15em;font-size:18px}
+.slide{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px;max-width:330px;margin:16px auto 10px;padding:8px;background:#8c7440;border-radius:6px;box-shadow:0 10px 22px rgba(0,0,0,.5)}
+.pc2{position:relative;aspect-ratio:1;padding:0;border:0;background:#1a120c;overflow:hidden}
+.pc2 svg{display:block;width:100%;height:100%}
+.pc2 i{position:absolute;left:4px;top:2px;font:600 13px Spectral,serif;font-style:normal;color:#fff;text-shadow:0 0 3px #000}
+.pc2.hole{background:#120c08;box-shadow:inset 0 2px 8px #000}
+.nb .rd{font-size:16px;line-height:24px;margin-top:6px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#2b1b11;border:1px solid var(--brass);padding:10px 16px;border-radius:10px;width:max-content;max-width:min(90vw,520px);text-align:center;transition:.25s;z-index:30}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.flick{animation:fl 5s infinite}
+@keyframes fl{0%,44%,48%,53%,100%{opacity:1}46%{opacity:.15}51%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.flick,.dot,.disp.bad,main.fade,.sh{animation:none}.tile svg{transition:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="tl" id="langs">
+    <button data-act="lang" data-v="fr">FR</button>
+    <button data-act="lang" data-v="en">EN</button>
+    <button data-act="lang" data-v="pt">PT</button>
+    <button data-act="snd" id="snd" aria-label="Ambiance">♫</button>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+<main id="app"></main>
+<div id="sheet" data-act="bg"><div class="sh" id="sh" role="dialog" aria-modal="true"></div></div>
+<div id="toast" role="status"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const L={
+fr:{title:"Hôtel Saudade",tagline:"Fermé depuis 1987. Ce soir, une lettre t’a menée jusqu’ici, et la porte s’est refermée derrière toi.",sound:"À jouer avec le son.",lvl:"Choisis ta difficulté",easy:"Facile",normal:"Normal",hard:"Expert",d_easy:"Indices illimités, objets signalés",d_normal:"1 indice par énigme, objets signalés",d_hard:"3 indices en tout, rien n’est signalé",start:"Entrer dans l’hôtel",cont:"Continuer la partie",newg:"ou recommencer :",objLbl:"Objectif :",o1:"Ouvre le coffre de la réception.",o2:"Rétablis le courant dans le local électrique.",o3:"Fais jouer la boîte à musique du salon.",o4:"Ouvre le coffret à bijoux de la chambre 312.",o5:"Ouvre la porte d’entrée.",tap:"Touche les objets de la scène pour les examiner.",s_lobby:"Réception",s_fuse:"Local électrique",s_salon:"Salon de musique",s_room:"Chambre 312",toFuse:"Service",toSalon:"Salon ↑",toLobby:"← Réception",toRoom:"Chambre 312 →",toSalonBack:"← Salon",exitDoor:"Sortie",tooDark:"Il fait trop noir. Il faudrait du courant.",inv:"Ton sac",i_fuse:"Fusible",i_crank:"Manivelle",i_key:"Petite clé 312",nb:"Ton carnet",empty:"Rien pour l’instant.",plaque:"Plaque de la porte",riddle:"Ce qui chante, ce qui habille les murs, ce qui ouvre, ce qui éclaire.",t_safe:"Le registre et le coffre",t_fuse:"Le tableau électrique",t_toolbox:"La caisse à outils",t_music:"La boîte à musique",t_tiles:"Le coffret à bijoux",t_door:"La porte d’entrée",ledger:"Registre des clients — novembre 1987",h_g:"Client",h_r:"Ch.",h_a:"Arrivée",h_d:"Départ",staff:"★ = personnel de l’hôtel",l1:"Si tu lis ceci, c’est que la porte t’a choisie. Je m’appelle Amélia, j’ai tenu cet hôtel toute ma vie.",clue:"Certains clients ne sont jamais repartis. Dans l’ordre de leur arrivée, leurs étages ouvrent mon coffre.",clueHard:"Cinq clients ne sont jamais repartis. Dans l’ordre de leur arrivée, leurs étages ouvrent mon coffre.",safeLbl:"Le coffre, derrière le comptoir :",h_safe:["Les clients sans date de départ ne sont jamais partis.","L’étage, c’est le premier chiffre du numéro de chambre (214 → 2e étage).","Une date barrée ne compte pas. Et le personnel n’est pas un client."],wrong:"Le coffre ne bouge pas.",safeWin:"Clac ! Le coffre s’ouvre. Dedans : un fusible et un bout de papier.",portrait:"« Dona Amélia, 1951 ». Son regard semble te suivre. Sous le cadre, quelqu’un a gravé : saudade.",clock:"L’horloge s’est arrêtée à 3 h 12.",mirror:"Sur la buée du miroir, un doigt a écrit : « Ne m’oublie pas ».",lockedRoom:"La chambre 312 est fermée à clé.",noFuse:"Un emplacement vide. Il manque un fusible.",fuseIntro:"Le fusible en place, un vieux tableau d’ampoules s’allume à moitié. Chaque ampoule touchée change aussi ses voisines (haut, bas, gauche, droite). Allume-les toutes.",moves:"Coups",reset:"Recommencer",h_fuse:["Chaque ampoule touchée change aussi ses 4 voisines directes, pas les diagonales.","Méthode : rangée par rangée, touche l’ampoule juste en dessous de chaque ampoule éteinte. À la fin, seule la dernière rangée reste à régler."],fuseWin:"Le courant revient dans tout l’hôtel. Sur le mur, une inscription apparaît :",toolbox:"Sous les tournevis rouillés : une manivelle en laiton, et une lettre.",l2:"On dit que les fantômes n’aiment pas la lumière. Moi, je l’aimais. Rallume mon hôtel, et le salon se réveillera.",noCrank:"Une jolie boîte en bois, mais il manque la manivelle pour la remonter.",musicIntro:"Tu remontes la boîte. Elle joue une mélodie, puis attend. Rejoue-la sans erreur.",listen:"Écouter",yourTurn:"À toi.",listenFirst:"Écoute d’abord la mélodie.",wrongNote:"Fausse note… recommence depuis le début (tu peux réécouter).",notes:"Notes",h_music:["La manivelle est dans le local électrique, au fond de la caisse à outils.","Donne un nom à chaque couleur et dis la séquence à voix haute.","La mélodie ne change jamais : après une erreur, c’est la même qui recommence."],musicWin:"Un double fond s’ouvre : une petite clé marquée 312, et une lettre.",l3:"Mon mari jouait cet air tous les soirs, au salon. Ma chambre t’attend au troisième.",tilesIntro:"Le couvercle est fait de petits azulejos. Fais-les tourner pour relier la ligne bleue d’une flèche à l’autre.",h_tiles:["Touche un azulejo pour le faire tourner d’un quart de tour.","Pars de la flèche d’entrée : le tracé devient doré tant qu’il est bien relié. Avance azulejo par azulejo."],tilesWin:"Le coffret s’ouvre. Pas de bijoux : un dernier papier, et une lettre.",l4:"Il ne me restait qu’une chose à t’offrir : la sortie. La saudade, c’est l’absence qu’on aime encore. Ne m’oublie pas.",doorIntro:"Un cadenas à quatre chiffres, sous la plaque.",h_door:["L’ordre est donné par la plaque : chaque phrase correspond à un symbole de ton carnet.","Chante = musique, habille les murs = azulejo, ouvre = clé, éclaire = lumière. Chiffres romains : I = 1, II = 2, IV = 4, VII = 7, IX = 9."],doorWrong:"Ça ne s’ouvre pas.",found:"Ajouté à ton carnet.",got:"Ajouté à ton sac :",win:"Tu es dehors !",winText:"Tu t’es échappée de l’Hôtel Saudade en {t}, avec {h} indice(s).",epilogue:"Derrière toi, une fenêtre s’allume au troisième étage. Puis s’éteint doucement.",again:"Rejouer",hint:"Indice",noHints:"Plus d’indice disponible",close:"Fermer"},
+en:{title:"Hotel Saudade",tagline:"Closed since 1987. Tonight a letter led you here, and the door slammed shut behind you.",sound:"Best played with sound on.",lvl:"Choose your difficulty",easy:"Easy",normal:"Normal",hard:"Expert",d_easy:"Unlimited hints, objects marked",d_normal:"1 hint per puzzle, objects marked",d_hard:"3 hints in total, nothing marked",start:"Enter the hotel",cont:"Continue your game",newg:"or start over:",objLbl:"Goal:",o1:"Open the safe at reception.",o2:"Restore the power in the fuse room.",o3:"Make the music box in the salon play.",o4:"Open the jewellery box in room 312.",o5:"Open the front door.",tap:"Tap objects in the scene to examine them.",s_lobby:"Reception",s_fuse:"Fuse room",s_salon:"Music salon",s_room:"Room 312",toFuse:"Staff only",toSalon:"Salon ↑",toLobby:"← Reception",toRoom:"Room 312 →",toSalonBack:"← Salon",exitDoor:"Exit",tooDark:"Too dark to see. You need power.",inv:"Your bag",i_fuse:"Fuse",i_crank:"Crank",i_key:"Small key 312",nb:"Your notebook",empty:"Nothing yet.",plaque:"Door plate",riddle:"What sings, what dresses the walls, what opens, what shines.",t_safe:"The register and the safe",t_fuse:"The fuse panel",t_toolbox:"The toolbox",t_music:"The music box",t_tiles:"The jewellery box",t_door:"The front door",ledger:"Guest register — November 1987",h_g:"Guest",h_r:"Rm",h_a:"Arrived",h_d:"Left",staff:"★ = hotel staff",l1:"If you are reading this, the door has chosen you. My name is Amélia; I ran this hotel all my life.",clue:"Some guests never checked out. In order of arrival, their floors open my safe.",clueHard:"Five guests never checked out. In order of arrival, their floors open my safe.",safeLbl:"The safe, behind the counter:",h_safe:["Guests with no departure date never left.","The floor is the first digit of the room number (214 → 2nd floor).","A crossed-out date doesn’t count. And staff aren’t guests."],wrong:"The safe doesn’t budge.",safeWin:"Click! The safe swings open. Inside: a fuse and a scrap of paper.",portrait:"“Dona Amélia, 1951”. Her eyes seem to follow you. Under the frame, someone carved: saudade.",clock:"The clock stopped at 3:12.",mirror:"In the mist on the mirror, a finger wrote: “Don’t forget me”.",lockedRoom:"Room 312 is locked.",noFuse:"An empty socket. A fuse is missing.",fuseIntro:"With the fuse in, an old panel of bulbs half lights up. Each bulb you tap also flips its neighbours (up, down, left, right). Light them all.",moves:"Moves",reset:"Reset",h_fuse:["Each bulb you tap also flips its 4 direct neighbours, not the diagonals.","Method: row by row, tap the bulb right below each dark bulb. In the end only the last row is left to fix."],fuseWin:"Power floods back through the hotel. Words appear on the wall:",toolbox:"Under the rusty screwdrivers: a brass crank, and a letter.",l2:"They say ghosts don’t like light. I always did. Light my hotel again, and the salon will wake up.",noCrank:"A lovely wooden box, but the crank to wind it is missing.",musicIntro:"You wind the box. It plays a melody, then waits. Play it back without a mistake.",listen:"Listen",yourTurn:"Your turn.",listenFirst:"Listen to the melody first.",wrongNote:"Wrong note… start again from the beginning (you can listen again).",notes:"Notes",h_music:["The crank is in the fuse room, at the bottom of the toolbox.","Give each colour a name and say the sequence out loud.","The melody never changes: after a mistake, the same one starts over."],musicWin:"A false bottom opens: a small key marked 312, and a letter.",l3:"My husband played this tune every evening, in the salon. My room is waiting for you on the third floor.",tilesIntro:"The lid is made of tiny azulejo tiles. Turn them to link the blue line from one arrow to the other.",h_tiles:["Tap a tile to turn it a quarter turn.","Start from the entry arrow: the line turns gold as long as it is connected. Work tile by tile."],tilesWin:"The box opens. No jewels: one last scrap of paper, and a letter.",l4:"I had only one thing left to give you: the way out. Saudade is the absence we still love. Don’t forget me.",doorIntro:"A four-digit lock, under the plate.",h_door:["The plate gives the order: each phrase matches a symbol in your notebook.","Sings = music, dresses the walls = azulejo, opens = key, shines = light. Roman numerals: I = 1, II = 2, IV = 4, VII = 7, IX = 9."],doorWrong:"It won’t open.",found:"Added to your notebook.",got:"Added to your bag:",win:"You’re out!",winText:"You escaped Hotel Saudade in {t}, using {h} hint(s).",epilogue:"Behind you, a window lights up on the third floor. Then slowly goes dark.",again:"Play again",hint:"Hint",noHints:"No hint available",close:"Close"},
+pt:{title:"Hotel Saudade",tagline:"Fechado desde 1987. Esta noite, uma carta trouxe-te até aqui, e a porta fechou-se atrás de ti.",sound:"Joga com o som ligado.",lvl:"Escolhe a dificuldade",easy:"Fácil",normal:"Normal",hard:"Especialista",d_easy:"Pistas ilimitadas, objetos assinalados",d_normal:"1 pista por enigma, objetos assinalados",d_hard:"3 pistas no total, nada assinalado",start:"Entrar no hotel",cont:"Continuar o jogo",newg:"ou começar de novo:",objLbl:"Objetivo:",o1:"Abre o cofre da receção.",o2:"Repõe a corrente na casa das máquinas.",o3:"Põe a caixa de música do salão a tocar.",o4:"Abre a caixa de joias do quarto 312.",o5:"Abre a porta de entrada.",tap:"Toca nos objetos da cena para os examinar.",s_lobby:"Receção",s_fuse:"Casa das máquinas",s_salon:"Salão de música",s_room:"Quarto 312",toFuse:"Serviço",toSalon:"Salão ↑",toLobby:"← Receção",toRoom:"Quarto 312 →",toSalonBack:"← Salão",exitDoor:"Saída",tooDark:"Está demasiado escuro. Era preciso corrente.",inv:"A tua bolsa",i_fuse:"Fusível",i_crank:"Manivela",i_key:"Chave pequena 312",nb:"O teu caderno",empty:"Ainda nada.",plaque:"Placa da porta",riddle:"O que canta, o que veste as paredes, o que abre, o que ilumina.",t_safe:"O livro de registos e o cofre",t_fuse:"O quadro elétrico",t_toolbox:"A caixa de ferramentas",t_music:"A caixa de música",t_tiles:"A caixa de joias",t_door:"A porta de entrada",ledger:"Registo de hóspedes — novembro de 1987",h_g:"Hóspede",h_r:"Qto.",h_a:"Chegada",h_d:"Partida",staff:"★ = funcionário do hotel",l1:"Se estás a ler isto, é porque a porta te escolheu. Chamo-me Amélia; geri este hotel a vida inteira.",clue:"Alguns hóspedes nunca chegaram a partir. Pela ordem de chegada, os seus andares abrem o meu cofre.",clueHard:"Cinco hóspedes nunca chegaram a partir. Pela ordem de chegada, os seus andares abrem o meu cofre.",safeLbl:"O cofre, atrás do balcão:",h_safe:["Os hóspedes sem data de partida nunca saíram.","O andar é o primeiro algarismo do número do quarto (214 → 2.º andar).","Uma data riscada não conta. E um funcionário não é hóspede."],wrong:"O cofre não se mexe.",safeWin:"Clac! O cofre abre-se. Lá dentro: um fusível e um pedaço de papel.",portrait:"«Dona Amélia, 1951». O olhar dela parece seguir-te. Por baixo da moldura, alguém gravou: saudade.",clock:"O relógio parou às 3h12.",mirror:"No vapor do espelho, um dedo escreveu: «Não me esqueças».",lockedRoom:"O quarto 312 está fechado à chave.",noFuse:"Um encaixe vazio. Falta um fusível.",fuseIntro:"Com o fusível no lugar, um velho painel de lâmpadas acende-se a meias. Cada lâmpada tocada muda também as vizinhas (cima, baixo, esquerda, direita). Acende-as todas.",moves:"Jogadas",reset:"Recomeçar",h_fuse:["Cada lâmpada tocada muda também as 4 vizinhas diretas, não as diagonais.","Método: linha a linha, toca na lâmpada logo abaixo de cada lâmpada apagada. No fim, só sobra a última linha para resolver."],fuseWin:"A corrente volta a todo o hotel. Na parede aparece uma inscrição:",toolbox:"Debaixo das chaves de fendas enferrujadas: uma manivela de latão e uma carta.",l2:"Dizem que os fantasmas não gostam de luz. Eu sempre gostei. Volta a acender o meu hotel e o salão vai acordar.",noCrank:"Uma bonita caixa de madeira, mas falta a manivela para lhe dar corda.",musicIntro:"Dás corda à caixa. Toca uma melodia e depois espera. Repete-a sem errar.",listen:"Ouvir",yourTurn:"A tua vez.",listenFirst:"Ouve primeiro a melodia.",wrongNote:"Nota errada… recomeça do início (podes ouvir outra vez).",notes:"Notas",h_music:["A manivela está na casa das máquinas, no fundo da caixa de ferramentas.","Dá um nome a cada cor e diz a sequência em voz alta.","A melodia nunca muda: depois de um erro, é a mesma que recomeça."],musicWin:"Abre-se um fundo falso: uma chave pequena com o número 312, e uma carta.",l3:"O meu marido tocava esta música todas as noites, no salão. O meu quarto espera-te no terceiro andar.",tilesIntro:"A tampa é feita de pequenos azulejos. Roda-os para ligar a linha azul de uma seta à outra.",h_tiles:["Toca num azulejo para o rodar um quarto de volta.","Começa pela seta de entrada: o traço fica dourado enquanto estiver bem ligado. Avança azulejo a azulejo."],tilesWin:"A caixa abre-se. Não há joias: só um último papel, e uma carta.",l4:"Só me restava uma coisa para te oferecer: a saída. A saudade é a ausência que ainda amamos. Não me esqueças.",doorIntro:"Um cadeado de quatro algarismos, por baixo da placa.",h_door:["A ordem vem da placa: cada frase corresponde a um símbolo do teu caderno.","Canta = música, veste as paredes = azulejo, abre = chave, ilumina = luz. Números romanos: I = 1, II = 2, IV = 4, VII = 7, IX = 9."],doorWrong:"Não abre.",found:"Guardado no teu caderno.",got:"Guardado na tua bolsa:",win:"Estás cá fora!",winText:"Escapaste do Hotel Saudade em {t}, com {h} pista(s).",epilogue:"Atrás de ti, uma janela acende-se no terceiro andar. Depois apaga-se devagar.",again:"Jogar outra vez",hint:"Pista",noHints:"Sem pistas disponíveis",close:"Fechar"}
+};
+Object.assign(L.fr,{s_kitchen:"Cuisine",s_cellar:"Cave",toKitchen:"Cuisine →",toService:"↩ Local",toKitchenUp:"↑ Cuisine",cellar:"Cave",t_tel:"Le télégraphe",t_kdoor:"La porte de la cuisine",t_scale:"La balance",t_cab:"L’armoire à vins",t_slide:"Le grand portrait",noPowerTel:"Le télégraphe est muet. Il n’y a pas de courant.",telIntro:"Le vieux télégraphe s’allume et répète le même message en morse, encore et encore.",telPlay:"Recevoir le message",tape:"Bande imprimée :",chart:"Tableau morse des chiffres",h_tel:["Chaque chiffre est une suite de 5 signaux : courts (·) et longs (−).","Note les signaux sur un papier pendant l’écoute, puis compare avec le tableau. Une pause plus longue sépare deux chiffres."],kdoorIntro:"Un cadenas à molettes retient la porte de la cuisine. Un mot y est collé : « Le télégraphe connaît le code. »",kdoorWrong:"Le cadenas résiste.",h_kdoor:["Le code arrive par le télégraphe, sur le comptoir de la réception (il faut du courant)."],opened:"La porte s’ouvre en grinçant.",scaleIntro:"Sur la table : une vieille balance et la recette d’Amélia. Chaque ligne est une pesée. Trouve le poids demandé pour ouvrir la boîte à épices.",h_scale:["Compare deux lignes : ce qui change entre elles explique la différence de poids.","Trouve un premier poids, puis remplace-le partout, une inconnue à la fois.","Attention : la multiplication se fait avant l’addition."],scaleWrong:"La boîte à épices reste fermée.",scaleWin:"Clic. Dans la boîte à épices : une clé en fer marquée « Cave », et une fiche de recette.",l5:"Mes pastéis de nata étaient célèbres jusqu’à Porto. Le secret ? La patience. Il t’en faudra aussi, en bas.",i_ckey:"Clé de la cave",trapLocked:"Une trappe cadenassée dans le sol.",cabIntro:"Une armoire à vins fermée par un cadenas à {n} chiffres (de 1 à {m}, jamais deux fois le même). À chaque essai, la serrure répond : ● bon chiffre bien placé, ○ bon chiffre mal placé.",mmBad:"{n} chiffres de 1 à {m}, sans répétition.",tries:"Essais",h_mm:["● = bon chiffre à la bonne place. ○ = bon chiffre, mauvaise place.","Fais d’abord des essais qui testent plusieurs chiffres d’un coup, puis déplace-les un par un pour trouver leur place."],cabWin:"L’armoire s’ouvre. Derrière les bouteilles poussiéreuses : une grosse clé en laiton, et une lettre.",l6:"Le vin de 1951, l’année de notre mariage. Cette clé ouvre la grande porte. L’ordre des chiffres, je l’ai caché derrière mon portrait, au salon.",i_mkey:"Clé maîtresse",slideIntro:"Le grand portrait d’Amélia a été découpé en carrés et mélangé dans son cadre. Fais glisser les morceaux pour le reconstituer.",h_slide:["Touche un morceau voisin de la case vide pour le faire glisser.","Range d’abord la rangée du haut, puis la colonne de gauche, et ainsi de suite."],slideWin:"Le portrait est complet. Le cadre se décroche : au dos, d’une écriture fine :",plaque:"Plaque de la porte",rusty:"La plaque est rongée par la rouille. On devine seulement : « … dans l’ordre de ce que j’aimais ».",noMkey:"La grande serrure est fermée à clé. Le cadenas à chiffres ne suffira pas.",backPortrait:"Au dos du portrait",o_kit:"Ouvre la porte de la cuisine (dans le local électrique) : le télégraphe de la réception connaît le code.",o_scale:"Résous la recette de la balance, en cuisine.",o_cab:"Ouvre l’armoire à vins de la cave.",o_por:"Reconstitue le grand portrait du salon.",h_door:["Il te faut la clé maîtresse (cave) et l’ordre écrit au dos du grand portrait (salon).","Chante = musique, habille les murs = azulejo, ouvre = clé, éclaire = lumière. Chiffres romains : I = 1, II = 2, IV = 4, VII = 7, IX = 9."]});
+Object.assign(L.en,{s_kitchen:"Kitchen",s_cellar:"Cellar",toKitchen:"Kitchen →",toService:"↩ Fuse room",toKitchenUp:"↑ Kitchen",cellar:"Cellar",t_tel:"The telegraph",t_kdoor:"The kitchen door",t_scale:"The scales",t_cab:"The wine cabinet",t_slide:"The large portrait",noPowerTel:"The telegraph is dead. There’s no power.",telIntro:"The old telegraph flickers to life and repeats the same Morse message, over and over.",telPlay:"Receive the message",tape:"Printed tape:",chart:"Morse chart for digits",h_tel:["Each digit is a run of 5 signals: short (·) and long (−).","Jot the signals down on paper while listening, then compare with the chart. A longer pause separates two digits."],kdoorIntro:"A dial padlock holds the kitchen door shut. A note is stuck to it: “The telegraph knows the code.”",kdoorWrong:"The padlock holds.",h_kdoor:["The code comes through the telegraph on the reception counter (it needs power)."],opened:"The door creaks open.",scaleIntro:"On the table: an old pair of scales and Amélia’s recipe. Each line is a weighing. Find the requested weight to open the spice box.",h_scale:["Compare two lines: what changes between them explains the difference in weight.","Find one weight first, then substitute it everywhere, one unknown at a time.","Careful: multiplication comes before addition."],scaleWrong:"The spice box stays shut.",scaleWin:"Click. Inside the spice box: an iron key marked “Cellar”, and a recipe card.",l5:"My pastéis de nata were famous all the way to Porto. The secret? Patience. You’ll need some downstairs too.",i_ckey:"Cellar key",trapLocked:"A padlocked trapdoor in the floor.",cabIntro:"A wine cabinet locked by a {n}-digit padlock (digits 1 to {m}, never twice the same). After each try the lock answers: ● right digit in the right place, ○ right digit in the wrong place.",mmBad:"{n} digits from 1 to {m}, no repeats.",tries:"Tries",h_mm:["● = right digit, right place. ○ = right digit, wrong place.","Start with tries that test several digits at once, then move them one by one to find where they go."],cabWin:"The cabinet opens. Behind the dusty bottles: a large brass key, and a letter.",l6:"The 1951 vintage, the year we married. This key opens the main door. The order of the digits, I hid behind my portrait in the salon.",i_mkey:"Master key",slideIntro:"Amélia’s large portrait has been cut into squares and shuffled in its frame. Slide the pieces to put it back together.",h_slide:["Tap a piece next to the empty square to slide it.","Solve the top row first, then the left column, and so on."],slideWin:"The portrait is whole. The frame comes loose: on the back, in fine handwriting:",plaque:"Door plate",rusty:"The plate is eaten by rust. You can only make out: “… in the order of what I loved”.",noMkey:"The main lock needs a key. The combination alone won’t do.",backPortrait:"Back of the portrait",o_kit:"Open the kitchen door (in the fuse room): the telegraph at reception knows the code.",o_scale:"Solve the recipe on the kitchen scales.",o_cab:"Open the wine cabinet in the cellar.",o_por:"Rebuild the large portrait in the salon.",h_door:["You need the master key (cellar) and the order written on the back of the large portrait (salon).","Sings = music, dresses the walls = azulejo, opens = key, shines = light. Roman numerals: I = 1, II = 2, IV = 4, VII = 7, IX = 9."]});
+Object.assign(L.pt,{s_kitchen:"Cozinha",s_cellar:"Adega",toKitchen:"Cozinha →",toService:"↩ Máquinas",toKitchenUp:"↑ Cozinha",cellar:"Adega",t_tel:"O telégrafo",t_kdoor:"A porta da cozinha",t_scale:"A balança",t_cab:"O armário dos vinhos",t_slide:"O retrato grande",noPowerTel:"O telégrafo está mudo. Não há corrente.",telIntro:"O velho telégrafo acende-se e repete a mesma mensagem em Morse, vezes sem conta.",telPlay:"Receber a mensagem",tape:"Fita impressa:",chart:"Tabela Morse dos algarismos",h_tel:["Cada algarismo é uma sequência de 5 sinais: curtos (·) e longos (−).","Aponta os sinais num papel enquanto ouves e depois compara com a tabela. Uma pausa mais longa separa dois algarismos."],kdoorIntro:"Um cadeado de rodas prende a porta da cozinha. Tem um bilhete colado: «O telégrafo sabe o código.»",kdoorWrong:"O cadeado não cede.",h_kdoor:["O código chega pelo telégrafo, no balcão da receção (é preciso corrente)."],opened:"A porta abre-se a ranger.",scaleIntro:"Na mesa: uma velha balança e a receita da Amélia. Cada linha é uma pesagem. Descobre o peso pedido para abrir a caixa das especiarias.",h_scale:["Compara duas linhas: o que muda entre elas explica a diferença de peso.","Descobre um primeiro peso e substitui-o em todo o lado, uma incógnita de cada vez.","Atenção: a multiplicação faz-se antes da adição."],scaleWrong:"A caixa das especiarias continua fechada.",scaleWin:"Clique. Dentro da caixa das especiarias: uma chave de ferro com a palavra «Adega», e uma ficha de receita.",l5:"Os meus pastéis de nata eram famosos até ao Porto. O segredo? Paciência. Vais precisar dela lá em baixo.",i_ckey:"Chave da adega",trapLocked:"Um alçapão fechado a cadeado no chão.",cabIntro:"Um armário de vinhos fechado com um cadeado de {n} algarismos (de 1 a {m}, nunca repetidos). A cada tentativa, a fechadura responde: ● algarismo certo no sítio certo, ○ algarismo certo no sítio errado.",mmBad:"{n} algarismos de 1 a {m}, sem repetir.",tries:"Tentativas",h_mm:["● = algarismo certo no sítio certo. ○ = algarismo certo no sítio errado.","Começa com tentativas que testam vários algarismos de uma vez e depois troca-os um a um para descobrir o lugar de cada um."],cabWin:"O armário abre-se. Atrás das garrafas empoeiradas: uma grande chave de latão, e uma carta.",l6:"O vinho de 1951, o ano em que nos casámos. Esta chave abre a porta principal. A ordem dos algarismos, escondi-a atrás do meu retrato, no salão.",i_mkey:"Chave mestra",slideIntro:"O retrato grande da Amélia foi cortado em quadrados e baralhado na moldura. Faz deslizar as peças para o reconstituir.",h_slide:["Toca numa peça ao lado do espaço vazio para a fazer deslizar.","Arruma primeiro a linha de cima, depois a coluna da esquerda, e assim por diante."],slideWin:"O retrato está completo. A moldura solta-se: nas costas, com letra miúda:",plaque:"Placa da porta",rusty:"A placa está comida pela ferrugem. Só se percebe: «… pela ordem do que eu amava».",noMkey:"A fechadura principal precisa de uma chave. O cadeado de algarismos não chega.",backPortrait:"Nas costas do retrato",o_kit:"Abre a porta da cozinha (na casa das máquinas): o telégrafo da receção sabe o código.",o_scale:"Resolve a receita da balança, na cozinha.",o_cab:"Abre o armário dos vinhos da adega.",o_por:"Reconstitui o retrato grande do salão.",h_door:["Precisas da chave mestra (adega) e da ordem escrita nas costas do retrato grande (salão).","Canta = música, veste as paredes = azulejo, abre = chave, ilumina = luz. Números romanos: I = 1, II = 2, IV = 4, VII = 7, IX = 9."]});
+const TEASE={
+fr:{bad:["Raté mamie !","Faut mettre les lunettes, mamie ?","C’est l’arthrose qui te fait taper à côté ?","Allez mamie, on se concentre.","Tu veux que j’appelle l’infirmière ?","Même à ton âge, ça devrait aller plus vite…"],good:["Bien joué la cougar !","Pas mal pour une ancienne !","L’expérience paie, mamie !","La cougar a encore des réflexes !","Respect aux anciennes !"],win:"Bravo la cougar, t’es libre !",opt:"Mode taquin",optD:"Petites piques sur ton âge"},
+en:{bad:["Missed, granny!","Need your reading glasses, granny?","Is the arthritis making you miss?","Come on granny, focus.","Shall I call the nurse?","Even at your age, that should be quicker…"],good:["Nice one, cougar!","Not bad for an old-timer!","Experience pays off, granny!","The cougar still has reflexes!","Respect your elders!"],win:"Well done, cougar, you’re free!",opt:"Teasing mode",optD:"Little jabs about your age"},
+pt:{bad:["Falhaste, avó!","Precisas dos óculos, avózinha?","É o reumático que te faz falhar?","Vá lá, avó, concentra-te.","Queres que chame a enfermeira?","Mesmo com a tua idade, devia ser mais rápido…"],good:["Boa, papa-anjos!","Nada mal para uma cota!","A experiência compensa, avó!","A papa-anjos ainda tem reflexos!","Respeitinho às mais velhas!"],win:"Boa, papa-anjos, estás livre!",opt:"Modo provocação",optD:"Bocas sobre a tua idade"}};
+let lastTease="";
+function tease(k){if(!S.tease)return;const l=TEASE[S.lang][k];let s;do{s=l[rnd(l.length)]}while(s===lastTease&&l.length>1);lastTease=s;toast(s)}
+const MORSE={1:".----",2:"..---",3:"...--",4:"....-",5:".....",6:"-....",7:"--...",8:"---..",9:"----.",0:"-----"};
+const mc=s=>s.replace(/\./g,"·").replace(/-/g,"−");
+// [name, room, arrival day, departure day (0 = none, negative = crossed out), staff]
+const REG={
+easy:[["Ana Ribeiro",214,2,4],["Henri Dubois",507,9,0],["Clara Mendes",112,5,0],["James Holt",308,1,3],["Lúcia Faro",403,12,0],["Paul Weber",601,7,8]],
+normal:[["Ana Ribeiro",214,2,4],["Henri Dubois",507,9,0],["Clara Mendes",112,5,0],["James Holt",308,1,0],["Lúcia Faro",403,12,0],["Paul Weber",601,7,8],["Sofia Brandão",205,10,11]],
+hard:[["Ana Ribeiro",214,2,4],["Henri Dubois",507,9,0],["Tomás Duarte",115,6,0,1],["Clara Mendes",112,5,0],["James Holt",308,1,0],["Lúcia Faro",403,12,0],["Paul Weber",601,7,-8],["Sofia Brandão",205,10,11]]
+};
+const CODE={easy:"154",normal:"3154",hard:"31654"},DOOR="2947";
+const CFG={easy:{n:3,k:3,len:4,spd:760,t:3,tg:3,u:210,mn:3,mm:6,sl:3,sm:40},normal:{n:4,k:5,len:6,spd:620,t:4,tg:4,u:170,mn:4,mm:6,sl:3,sm:120},hard:{n:5,k:6,len:8,spd:470,t:5,tg:5,u:125,mn:5,mm:7,sl:4,sm:200}};
+const FREQ=[392,493.88,587.33,739.99];
+const IP={
+key:'<circle cx="7" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M11 12h10M17 12v4M20.5 12v3" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+bulb:'<path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9.5 20.5h5" stroke="currentColor" stroke-width="2.2"/>',
+note:'<path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor"/><circle cx="17.5" cy="16" r="2.6" fill="currentColor"/>',
+tile:'<rect x="3" y="3" width="18" height="18" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6l6 6-6 6-6-6z" fill="currentColor"/>',
+fuse:'<rect x="7" y="4" width="10" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 2h6M9 22h6M12 8v8" stroke="currentColor" stroke-width="2"/>',
+sard:'<path d="M2 12c4-5 12-5 16 0-4 5-12 5-16 0z" fill="#8fa7bd"/><path d="M18 12l4-4v8z" fill="#6f8aa3"/><circle cx="6" cy="11" r="1.1" fill="#1a1a1a"/>',
+lemon:'<ellipse cx="12" cy="12" rx="8" ry="6" fill="#f2d24a"/><path d="M2.5 12h2M19.5 12h2" stroke="#d4b030" stroke-width="2"/>',
+nata:'<path d="M4 13h16l-2 6H6z" fill="#c98a3a"/><ellipse cx="12" cy="13" rx="8" ry="4" fill="#f3d27a"/><circle cx="10" cy="12.5" r="1.6" fill="#7a3d10"/><circle cx="14.5" cy="13.6" r="1.2" fill="#7a3d10"/>',
+crank:'<path d="M5 19l9-9M14 10V5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="19" cy="5" r="2.2" fill="currentColor"/><circle cx="5" cy="19" r="2.6" fill="currentColor"/>'};
+const ic=n=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+IP[n]+'</svg>';
+const icAt=(n,x,y,s,c)=>`<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 24 24" style="color:${c}">${IP[n]}</svg>`;
+const fresh=lang=>({lang,lvl:"normal",view:"start",scene:"lobby",f:{},start:0,end:0,used:0,hardLeft:3,hs:{},li:null,sm:null,tl:null,snd:true,tease:true});
+let S,entry="",sheet=null,sim={pos:0,playing:false,heard:false},ac=null,amb=null,toastT=0;
+try{const s=JSON.parse(localStorage.getItem("hotel-saudade-3"));if(s&&s.f&&L[s.lang])S=s}catch(e){}
+if(!S){const n=(navigator.language||"pt").slice(0,2);S=fresh(L[n]?n:"pt")}
+if(S.view!=="win")S.view="start";
+let pick=S.lvl,teasePick=S.tease!==false;
+const save=()=>{try{localStorage.setItem("hotel-saudade-3",JSON.stringify(S))}catch(e){}};
+const t=k=>L[S.lang][k]??L.en[k];
+const fmt=ms=>{const s=Math.max(0,Math.floor(ms/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const elapsed=()=>S.start?(S.end||Date.now())-S.start:0;
+const date=d=>S.lang==="en"?"Nov "+d:d+" nov.";
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- sound ---------- */
+function actx(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();return ac}
+function tone(f,dur,type){try{const a=actx(),o=a.createOscillator(),g=a.createGain(),n=a.currentTime;o.type=type||"triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(.28,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+dur);o.connect(g).connect(a.destination);o.start(n);o.stop(n+dur+.05)}catch(e){}}
+const buzz=()=>tone(110,.35,"sawtooth");
+async function chime(){for(const f of [523.25,659.25,783.99,1046.5]){tone(f,.4);await sleep(120)}}
+function ambient(on){try{const a=actx();
+  if(!amb){amb=a.createGain();amb.gain.value=0;amb.connect(a.destination);
+    const buf=a.createBuffer(1,a.sampleRate*2,a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    const src=a.createBufferSource();src.buffer=buf;src.loop=true;const lp=a.createBiquadFilter();lp.type="lowpass";lp.frequency.value=900;const ng=a.createGain();ng.gain.value=.045;src.connect(lp).connect(ng).connect(amb);src.start();
+    for(const [f,v] of [[55,.05],[82.4,.022]]){const o=a.createOscillator(),og=a.createGain();o.frequency.value=f;og.gain.value=v;o.connect(og).connect(amb);o.start()}}
+  amb.gain.setTargetAtTime(on?1:0,a.currentTime,.6)}catch(e){}}
+function toast(s){const e=$("#toast");e.textContent=s;e.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("show"),1600+s.length*45)}
+function msg(s){const m=$("#msg");if(m)m.textContent=s}
+
+/* ---------- shared bits ---------- */
+const E=()=>S.lvl==="easy";
+function fragTxt(k){
+  if(k==="key")return E()?"4":"IV";
+  if(k==="bulb")return E()?"7":"VII";
+  if(k==="note")return E()?"2":S.lvl==="normal"?"II":ic("bulb")+" − "+ic("key")+" − I";
+  return E()?"9":S.lvl==="normal"?"IX":ic("key")+" + "+ic("bulb")+" − II";
+}
+const frag=k=>ic(k)+" = "+fragTxt(k);
+function objective(){const f=S.f;return !f.safe?"o1":!f.power?"o2":!f.music?"o3":!f.tiles?"o4":!f.portrait?"o_por":!f.kitchen?"o_kit":!f.scale?"o_scale":!f.cab?"o_cab":"o5"}
+function bag(){
+  const f=S.f,items=[];
+  if(f.fuse&&!f.power)items.push(["fuse","i_fuse"]);
+  if(f.crank&&!f.music)items.push(["crank","i_crank"]);
+  if(f.key312)items.push(["key","i_key"]);
+  if(f.ckey)items.push(["key","i_ckey"]);
+  if(f.mkey)items.push(["key","i_mkey"]);
+  const notes=[["safe","key"],["power","bulb"],["music","note"],["tiles","tile"]].filter(([k])=>f[k]).map(([,s])=>"<p>"+frag(s)+"</p>").join("")+(f.portrait?'<p class="rd"><b>'+t("backPortrait")+" :</b> "+t("riddle")+"</p>"+(E()?'<p class="ics">'+ic("note")+ic("tile")+ic("key")+ic("bulb")+"</p>":""):"");
+  return '<div class="bag"><div class="inv"><h3>'+t("inv")+'</h3><div class="chips">'+(items.map(([i,k])=>'<span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true">'+IP[i]+"</svg>"+t(k)+"</span>").join("")||'<span class="e">'+t("empty")+"</span>")
+  +'</div></div><div class="nb"><h3>'+t("nb")+"</h3>"+(notes||'<p class="e">'+t("empty")+"</p>")+"</div></div>";
+}
+function letter(...ps){return '<div class="letter">'+ps.map(p=>"<p>"+p+"</p>").join("")+'<p class="sig">— A.</p></div>'}
+function plaque(){return '<div class="plaque"><small>'+t("plaque")+"</small><p>"+t("rusty")+"</p></div>"}
+function riddleBox(){return '<div class="plaque"><p>'+t("riddle")+"</p>"+(E()?'<div class="ics">'+ic("note")+ic("tile")+ic("key")+ic("bulb")+"</div>":"")+"</div>"}
+function keypad(n){return '<div class="pad"><div class="disp" id="disp">'+slots(n)+'</div><div class="keys">'+[1,2,3,4,5,6,7,8,9,"del",0,"ok"].map(k=>'<button data-act="key" data-v="'+k+'"'+(k==="ok"?' class="okk"':"")+(k==="del"?' aria-label="⌫"':"")+">"+(k==="del"?"⌫":k==="ok"?"OK":k)+"</button>").join("")+"</div></div>"}
+function slots(n){let s="";for(let i=0;i<n;i++)s+="<span>"+(entry[i]||"")+"</span>";return s}
+const target=()=>sheet==="safe"?CODE[S.lvl]:sheet==="kdoor"?S.tg:sheet==="scale"?String(scaleAns()):DOOR;
+const codeLen=()=>sheet==="cab"?S.mm.n:target().length;
+
+/* ---------- scenes ---------- */
+const hs=(id,label,inner,[x,y,w,h])=>`<g class="hs" data-act="spot" data-v="${id}" role="button" tabindex="0" aria-label="${label}">${inner}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"/></g>`;
+const dot=(x,y,show)=>show&&S.lvl!=="hard"?`<circle class="dot" cx="${x}" cy="${y}" r="9"/>`:"";
+const lbl=(x,y,s,a)=>`<text class="lbl" x="${x}" y="${y}" text-anchor="${a||"middle"}">${s}</text>`;
+const DEFS=`<defs><filter id="gl" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<pattern id="az" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#dfe6f2"/><path d="M7 1L13 7L7 13L1 7Z" fill="#3f6fb5"/><circle cx="7" cy="7" r="2" fill="#dfe6f2"/></pattern>
+<pattern id="wp" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#17322c"/><rect width="9" height="18" fill="#1b3933"/><circle cx="13.5" cy="9" r="1.3" fill="#8c7440" opacity=".35"/></pattern>
+<pattern id="chk" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#c9c0aa"/><rect width="14" height="14" fill="#1a1d1b"/><rect x="14" y="14" width="14" height="14" fill="#1a1d1b"/></pattern>
+<pattern id="wt" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#ece8de"/><path d="M0 0h20v20" fill="none" stroke="#c9c2b0"/></pattern>
+<pattern id="dm" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#3a1f22"/><path d="M12 4l5 8-5 8-5-8z" fill="#8c7440" opacity=".14"/></pattern>
+<pattern id="pl" width="400" height="16" patternUnits="userSpaceOnUse"><rect width="400" height="16" fill="#2e1d12"/><rect y="15" width="400" height="1" fill="#1a100a"/></pattern>
+<linearGradient id="shd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2e3b0" stop-opacity=".16"/><stop offset="1" stop-color="#f2e3b0" stop-opacity="0"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+<radialGradient id="fog" cx=".4" cy=".35"><stop offset="0" stop-color="#e3ecef"/><stop offset="1" stop-color="#8fa2a6"/></radialGradient></defs>`;
+const svg=(inner,label)=>`<svg viewBox="0 0 400 300" role="group" aria-label="${label}">${DEFS}${inner}</svg>`;
+
+function sLobby(){
+  const f=S.f;
+  return svg(
+  `<rect width="400" height="215" fill="url(#wp)"/><rect y="182" width="400" height="33" fill="#2b1b11"/><rect y="180" width="400" height="3" fill="#8c7440"/>
+  <rect y="215" width="400" height="85" fill="url(#chk)"/><rect y="215" width="400" height="85" fill="url(#shd)"/><rect y="215" width="400" height="85" fill="#000" opacity=".35"/>
+  <polygon points="175,0 225,0 300,300 100,300" fill="url(#beam)"/>`
+  +hs("service",t("toFuse"),`<rect x="16" y="92" width="56" height="123" fill="#3a2618" stroke="#8c7440" stroke-width="2"/><rect x="24" y="102" width="40" height="44" fill="none" stroke="#5a3d28" stroke-width="2"/><rect x="24" y="154" width="40" height="50" fill="none" stroke="#5a3d28" stroke-width="2"/><circle cx="64" cy="158" r="2.6" fill="#d2ad5f"/>`,[10,86,70,132])+lbl(44,82,t("toFuse"))
+  +hs("portrait","portrait",`<rect x="88" y="30" width="58" height="74" fill="#8c7440"/><rect x="93" y="35" width="48" height="64" fill="#241a16"/><path d="M117 49c-11 0-13 9-11 17h22c2-8 0-17-11-17z" fill="#3a2a20"/><circle cx="117" cy="61" r="8.5" fill="#c9b79a"/><path d="M99 99c2-15 10-21 18-21s16 6 18 21z" fill="#4a7cc4"/>`,[84,26,66,82])+dot(117,30,false)
+  +hs("clock","clock",`<circle cx="205" cy="52" r="17" fill="#efe6d2" stroke="#8c7440" stroke-width="3"/><path d="M205 52L213 52.8M205 52L217.4 48" stroke="#2a2418" stroke-width="2" stroke-linecap="round"/>`,[184,31,42,42])
+  +`<rect x="156" y="88" width="60" height="54" rx="3" fill="#4a3020" stroke="#8c7440"/>`
+  +[0,1,2].map(r=>[0,1,2,3].map(c=>{const x=167+c*13,y=99+r*15,k=(r*4+c)%3!==1;return `<circle cx="${x}" cy="${y}" r="1.7" fill="#d2ad5f"/>`+(k?`<path d="M${x} ${y}v7" stroke="#c9b48a" stroke-width="1.5"/><circle cx="${x}" cy="${y+9}" r="2" fill="none" stroke="#c9b48a" stroke-width="1.3"/>`:"")}).join("")).join("")
+  +hs("safe","safe",`<rect x="228" y="98" width="46" height="46" rx="3" fill="#59625f" stroke="#2a302e" stroke-width="2"/>`+(f.safe?`<rect x="232" y="102" width="38" height="38" fill="#101615"/><path d="M232 102l-15 5v32l15 5z" fill="#6b7572"/>`:`<circle cx="251" cy="121" r="10" fill="#3b4341" stroke="#9aa39f" stroke-width="1.5"/><path d="M251 121v-8" stroke="#d2ad5f" stroke-width="2"/>`),[220,92,60,46])+dot(251,121,!f.safe)
+  +`<rect x="146" y="166" width="144" height="52" fill="#4a3020"/><rect x="154" y="174" width="38" height="38" fill="none" stroke="#2b1b11" stroke-width="2"/><rect x="199" y="174" width="38" height="38" fill="none" stroke="#2b1b11" stroke-width="2"/><rect x="244" y="174" width="38" height="38" fill="none" stroke="#2b1b11" stroke-width="2"/><rect x="140" y="158" width="156" height="10" rx="2" fill="#8c7440"/><path d="M270 158a7 7 0 0 1 14 0z" fill="#d2ad5f"/>`
+  +hs("tel",t("t_tel"),`<rect x="228" y="146" width="30" height="12" rx="2" fill="#3b4341" stroke="#9aa39f"/><path d="M234 146l14-7" stroke="#d2ad5f" stroke-width="2.5" stroke-linecap="round"/><circle cx="252" cy="152" r="2.5" fill="${f.power?"#f2a43a":"#555"}"/>`,[222,138,44,22])+dot(243,140,f.power&&!f.kitchen)
+  +hs("register","register",`<path d="M172 157l24-7 24 7-24 4z" fill="#efe6d2" stroke="#8a7b5e"/><path d="M196 150v11" stroke="#8a7b5e"/>`,[164,136,64,26])+dot(196,148,!f.safe)
+  +hs("front",t("exitDoor"),`<path d="M300 215V100a27 27 0 0 1 54 0V215Z" fill="#2b1b11" stroke="#d2ad5f" stroke-width="2"/><path d="M327 73V215" stroke="#120b07" stroke-width="2"/><rect x="314" y="116" width="26" height="14" fill="#d2ad5f"/><circle cx="321" cy="162" r="2.6" fill="#d2ad5f"/><circle cx="333" cy="162" r="2.6" fill="#d2ad5f"/>`,[294,64,66,154])+lbl(327,62,t("exitDoor"))+dot(327,123,f.mkey&&f.portrait)
+  +hs("stairs",t("toSalon"),`<path d="M358 300v-12h8v-12h8v-12h8v-12h8v-12h8v-12h2v72z" fill="#3a2618" stroke="#8c7440"/><path d="M352 258l48-66" stroke="#d2ad5f" stroke-width="3"/><path d="M360 247v40M376 225v40M392 203v40" stroke="#8c7440" stroke-width="2"/>`,[346,180,54,120])+lbl(396,176,t("toSalon"),"end"),t("s_lobby"));
+}
+function sFuse(){
+  const f=S.f,p=!!f.power;
+  return svg(
+  `<rect width="400" height="300" fill="#26312e"/><rect y="250" width="400" height="50" fill="#171d1b"/><rect y="18" width="400" height="9" fill="#4a5552"/><rect x="370" y="18" width="9" height="232" fill="#4a5552"/><path d="M0 60h120" stroke="#3a4542" stroke-width="5"/>`
+  +(p?`<polygon points="200,70 80,250 320,250" fill="url(#beam)"/><circle cx="200" cy="70" r="60" fill="url(#glow)"/>`:"")
+  +`<path d="M200 27V60" stroke="#111" stroke-width="2"/><circle cx="200" cy="69" r="9" fill="${p?"#fff3c4":"#3a403e"}"${p?' filter="url(#gl)"':""}/>`
+  +hs("box",t("t_fuse"),`<rect x="140" y="82" width="120" height="140" rx="4" fill="#6b7572" stroke="#2a302e" stroke-width="3"/><rect x="148" y="90" width="104" height="124" fill="#59625f"/><path d="M200 108l15 26h-30z" fill="#e3c13a" stroke="#2a2a1a"/><path d="M200 117v9M200 129v1" stroke="#2a2a1a" stroke-width="2.5"/><circle cx="238" cy="200" r="5" fill="${p?"#7fbf8e":"#c9483f"}"/>`,[134,76,132,152])+dot(250,90,!p)
+  +hs("toolbox",t("t_toolbox"),`<rect x="52" y="222" width="76" height="34" rx="3" fill="#a33a32" stroke="#5a1c17" stroke-width="2"/>`+(f.crank?`<path d="M52 222l8-14h60l8 14z" fill="#7a2a24"/>`:`<rect x="50" y="216" width="80" height="8" rx="2" fill="#c24a40"/><path d="M78 216v-8h24v8" fill="none" stroke="#2a302e" stroke-width="3"/>`),[44,198,92,64])+dot(90,214,!f.crank)
+  +hs("toLobby",t("toLobby"),`<rect x="8" y="100" width="46" height="150" fill="#171d1b" stroke="#4a5552" stroke-width="2"/><circle cx="46" cy="178" r="2.5" fill="#8c7440"/>`,[4,96,54,158])+lbl(8,92,t("toLobby"),"start")
+  +hs("kdoor",t("toKitchen"),`<rect x="290" y="98" width="58" height="152" fill="#3a2618" stroke="#8c7440" stroke-width="2"/><rect x="298" y="108" width="42" height="56" fill="none" stroke="#5a3d28" stroke-width="2"/>`+(f.kitchen?`<path d="M290 98l-12 8v136l12 8z" fill="#120b07"/>`:`<rect x="334" y="170" width="12" height="14" rx="2" fill="#9aa39f"/><path d="M336 170v-5a4 4 0 0 1 8 0v5" fill="none" stroke="#9aa39f" stroke-width="2"/>`),[284,92,70,162])+lbl(319,88,t("toKitchen"))+dot(319,130,f.power&&!f.kitchen)
+  +(p?`<g transform="rotate(-4 320 60)">${icAt("bulb",278,42,26,"#c9483f")}<text x="306" y="64" font-family="Caveat,cursive" font-size="26" font-weight="700" fill="#c9483f">= ${E()?"7":"VII"}</text></g>`:""),t("s_fuse"));
+}
+function sSalon(){
+  const f=S.f,dark=!f.power;
+  const H=(id,l,inner,hit)=>dark?inner:hs(id,l,inner,hit);
+  return svg(
+  `<rect width="400" height="215" fill="url(#dm)"/><rect y="188" width="400" height="27" fill="#2b1b11"/><rect y="186" width="400" height="3" fill="#8c7440"/><rect y="215" width="400" height="85" fill="url(#pl)"/>
+  <path d="M34 150V70a35 35 0 0 1 70 0V150Z" fill="#0b1a2a" stroke="#8c7440" stroke-width="3"/><circle cx="82" cy="66" r="9" fill="#e9e2c8" opacity=".9"/><path d="M50 80l-6 14M64 96l-6 14M80 100l-6 14M92 120l-6 14M56 124l-6 14" stroke="#7d9ac0" stroke-width="1.2" opacity=".6"/><path d="M69 35v115" stroke="#8c7440" stroke-width="2"/>
+  <path d="M24 34h20c-8 40-4 90 4 122H24z" fill="#5c2a30"/><path d="M114 34H94c8 40 4 90-4 122h24z" fill="#5c2a30"/>`
+  +(f.power?`<circle cx="200" cy="44" r="70" fill="url(#glow)"/>`:"")
+  +`<path d="M200 0v22M176 40h48M180 40l20-18 20 18" stroke="#d2ad5f" stroke-width="2" fill="none"/>`+[176,192,208,224].map(x=>`<rect x="${x-2}" y="32" width="4" height="8" fill="#efe6d2"/><circle cx="${x}" cy="29" r="${f.power?3:1.5}" fill="${f.power?"#ffd77a":"#555"}"/>`).join("")
+  +`<path d="M36 236v-50c0-14 10-22 22-22h30c12 0 22 8 22 22v50z" fill="#6b2f36"/><rect x="30" y="200" width="86" height="26" rx="8" fill="#7d3840"/><path d="M42 236v10M104 236v10" stroke="#2b1b11" stroke-width="4"/>
+  <path d="M226 150h104c12 0 18 10 12 22l-10 18H226z" fill="#0b0b0b" stroke="#3a3a3a"/><rect x="226" y="176" width="70" height="9" fill="#efe6d2"/>`+[0,1,2,3,4,5].map(i=>`<rect x="${231+i*11}" y="176" width="5" height="5" fill="#111"/>`).join("")+`<path d="M232 190v50M320 190v46M300 190v50" stroke="#0b0b0b" stroke-width="5"/>
+  <rect x="160" y="204" width="60" height="6" fill="#4a3020"/><path d="M168 210v34M212 210v34" stroke="#4a3020" stroke-width="4"/>`
+  +H("paint",t("t_slide"),`<g transform="translate(-52 0)"><rect x="236" y="46" width="90" height="84" fill="#8c7440"/><rect x="243" y="53" width="76" height="70" fill="#22324e"/>`+(f.portrait?`<path d="M281 64c-14 0-16 12-13 22h26c3-10 1-22-13-22z" fill="#2a1a12"/><circle cx="281" cy="80" r="10" fill="#e0c7a6"/><path d="M259 123c3-18 13-26 22-26s19 8 22 26z" fill="#4a7cc4"/>`:`<path d="M243 76h76M243 99h76M268 53v70M294 53v70" stroke="#8c7440" stroke-width="2"/><circle cx="258" cy="64" r="6" fill="#e0c7a6"/><path d="M296 110h20v13h-20z" fill="#4a7cc4"/><path d="M270 82c6-4 14-4 20 0" stroke="#2a1a12" stroke-width="5"/>`)+"</g>",[178,40,102,96])+(dark?"":dot(229,88,!f.portrait))
+  +H("music",t("t_music"),`<rect x="172" y="186" width="36" height="18" rx="2" fill="#6b4630" stroke="#d2ad5f"/><rect x="170" y="180" width="40" height="7" rx="2" fill="#7a5238" stroke="#d2ad5f"/>`+(f.crank&&!f.music?"":`<circle cx="208" cy="195" r="1.8" fill="#d2ad5f"/>`),[156,166,68,50])+(dark?"":dot(190,192,!f.music))
+  +H("toRoom",t("toRoom"),`<rect x="350" y="70" width="44" height="145" fill="#2b1b11" stroke="#8c7440" stroke-width="2"/><text x="372" y="96" text-anchor="middle" font-size="12" fill="#d2ad5f" font-family="Limelight,Georgia,serif">312</text><circle cx="384" cy="150" r="2.5" fill="#d2ad5f"/>`,[344,64,56,156])
+  +(dark?`<rect width="400" height="300" fill="#030605" opacity=".93"/>`+lbl(200,150,t("tooDark")):lbl(396,62,t("toRoom"),"end")+dot(372,140,f.music&&!f.tiles))
+  +hs("toLobby",t("toLobby"),"",[0,250,130,50])+lbl(10,288,t("toLobby"),"start"),t("s_salon"));
+}
+function sRoom(){
+  const f=S.f;
+  return svg(
+  `<rect width="400" height="235" fill="#22302c"/><rect y="150" width="400" height="26" fill="url(#az)" opacity=".75"/><rect y="235" width="400" height="65" fill="url(#pl)"/>
+  <rect x="176" y="36" width="58" height="96" fill="#0b1a2a" stroke="#8c7440" stroke-width="3"/><circle cx="216" cy="62" r="7" fill="#e9e2c8" opacity=".85"/><path d="M205 36v96M176 84h58" stroke="#8c7440" stroke-width="2"/><polygon points="176,132 234,132 280,235 140,235" fill="url(#beam)"/>
+  <path d="M168 34h-14c4 40 2 80-6 108h20zM242 34h14c-4 40-2 80 6 108h-20z" fill="#3a5a8a"/>
+  <path d="M22 200v-64a74 30 0 0 1 148 0v64z" fill="#4a3020" stroke="#8c7440" stroke-width="2"/><rect x="14" y="184" width="164" height="48" rx="6" fill="#d8d0bf"/><rect x="14" y="200" width="164" height="38" rx="4" fill="#3a5a8a"/><rect x="26" y="174" width="52" height="16" rx="7" fill="#efe9dc"/><rect x="94" y="174" width="52" height="16" rx="7" fill="#efe9dc"/><path d="M20 238v12M172 238v12" stroke="#2b1b11" stroke-width="5"/>
+  <rect x="252" y="178" width="128" height="10" fill="#6b4630"/><rect x="258" y="188" width="116" height="44" fill="#4a3020"/><path d="M262 232v16M370 232v16" stroke="#2b1b11" stroke-width="5"/><path d="M290 178v-22M340 178v-22" stroke="#8c7440" stroke-width="3"/>`
+  +hs("mirror","mirror",`<ellipse cx="315" cy="112" rx="34" ry="44" fill="#8c7440"/><ellipse cx="315" cy="112" rx="28" ry="38" fill="url(#fog)"/><text x="315" y="117" text-anchor="middle" font-family="Caveat,cursive" font-size="15" fill="#5d7176" opacity=".8">saudade</text>`,[278,66,74,92])
+  +hs("jewel",t("t_tiles"),`<rect x="274" y="164" width="44" height="14" rx="2" fill="#2e1d12" stroke="#d2ad5f"/><rect x="276" y="157" width="40" height="9" rx="2" fill="url(#az)" stroke="#d2ad5f"/>`,[264,146,64,40])+dot(296,166,!f.tiles)
+  +hs("toSalon",t("toSalonBack"),"",[0,250,130,50])+lbl(10,288,t("toSalonBack"),"start"),t("s_room"));
+}
+function sKitchen(){
+  const f=S.f;
+  return svg(
+  `<rect width="400" height="230" fill="url(#wt)"/><rect y="112" width="400" height="22" fill="url(#az)" opacity=".8"/><rect y="230" width="400" height="70" fill="url(#chk)"/><rect width="400" height="300" fill="#06100e" opacity=".42"/>
+  <rect x="26" y="26" width="70" height="72" fill="#0b1a2a" stroke="#8c7440" stroke-width="3"/><path d="M61 26v72M26 62h70" stroke="#8c7440" stroke-width="2"/><circle cx="80" cy="44" r="6" fill="#e9e2c8" opacity=".8"/>
+  <path d="M130 30h140" stroke="#5a6461" stroke-width="3"/>`+[150,185,220,255].map((x,i)=>`<path d="M${x} 30v${10+i*3}" stroke="#5a6461" stroke-width="2"/><circle cx="${x}" cy="${52+i*3}" r="${10+i%2*3}" fill="#8a5a3a" stroke="#5a3a24" stroke-width="2"/>`).join("")
+  +`<rect x="292" y="150" width="90" height="90" fill="#2a2d2c" stroke="#111" stroke-width="2"/><rect x="300" y="186" width="74" height="40" fill="#1a1c1b" stroke="#444"/><ellipse cx="315" cy="150" rx="12" ry="3" fill="#111"/><ellipse cx="355" cy="150" rx="12" ry="3" fill="#111"/><rect x="330" y="20" width="16" height="130" fill="#3a3d3c"/>
+  <rect x="112" y="200" width="160" height="9" fill="#6b4630"/><path d="M122 209v40M262 209v40" stroke="#4a3020" stroke-width="5"/>`
+  +hs("scale",t("t_scale"),`<path d="M180 200l6-14h20l6 14z" fill="#b08a40"/><path d="M196 186v-34M166 152h60" stroke="#d2ad5f" stroke-width="3"/><path d="M166 152l-10 22h20zM226 152l-10 22h20z" fill="none" stroke="#d2ad5f" stroke-width="1.5"/><path d="M154 174h24a12 5 0 0 1-24 0zM214 174h24a12 5 0 0 1-24 0z" fill="#d2ad5f"/>${icAt("sard",152,160,16,"")}${icAt("nata",222,160,16,"")}<rect x="236" y="188" width="26" height="12" rx="2" fill="#7a3d2a" stroke="#d2ad5f"/>`,[144,136,124,70])+dot(196,150,!f.scale)
+  +hs("trap",t("cellar"),`<path d="M40 286l14-34h74l-14 34z" fill="#5a3d28" stroke="#2b1b11" stroke-width="2"/><path d="M60 270h56" stroke="#2b1b11" stroke-width="2"/><circle cx="88" cy="276" r="5" fill="none" stroke="#9aa39f" stroke-width="2"/>`,[34,240,100,56])+lbl(84,246,t("cellar"))+dot(84,268,f.scale&&!f.cab)
+  +hs("toFuse",t("toService"),"",[300,250,100,50])+lbl(392,288,t("toService"),"end"),t("s_kitchen"));
+}
+function sCellar(){
+  const f=S.f;
+  return svg(
+  `<rect width="400" height="300" fill="#1b1714"/><path d="M0 0h400v40H0z" fill="#241e1a"/>`+[0,1,2].map(i=>`<path d="M${i*140-10} 250V90a70 60 0 0 1 140 0V250" fill="none" stroke="#3a312a" stroke-width="10"/>`).join("")
+  +`<rect y="250" width="400" height="50" fill="#120f0d"/><circle cx="110" cy="150" r="70" fill="url(#glow)" opacity=".6"/>`
+  +[[30,200],[70,215],[30,240]].map(([x,y])=>`<ellipse cx="${x+30}" cy="${y}" rx="34" ry="24" fill="#5a3a24" stroke="#2b1b11" stroke-width="2"/><ellipse cx="${x+30}" cy="${y}" rx="14" ry="22" fill="#4a3020"/><path d="M${x+14} ${y-22}v44M${x+46} ${y-22}v44" stroke="#2a2a2a" stroke-width="3"/>`).join("")
+  +`<rect x="104" y="152" width="6" height="14" fill="#efe6d2"/><path d="M107 152q-3-6 0-10q3 4 0 10" fill="#ffcf6a" class="flick"/>`
+  +`<rect x="226" y="64" width="160" height="186" fill="#2a1d14" stroke="#4a3020" stroke-width="4"/>`+[0,1,2,3,4,5,6].map(r=>[0,1,2,3,4,5,6].map(c=>(r>1&&r<5&&c>1&&c<5)?"":`<circle cx="${240+c*22}" cy="${80+r*24}" r="8" fill="${(r+c)%3?"#1d3a24":"#4a1a20"}" stroke="#0b0b0b" stroke-width="2"/>`).join("")).join("")
+  +hs("cab",t("t_cab"),`<rect x="272" y="122" width="68" height="72" fill="#3a2618" stroke="#8c7440" stroke-width="2"/><path d="M306 122v72" stroke="#1a100a" stroke-width="2"/><rect x="298" y="150" width="16" height="18" rx="2" fill="#9aa39f"/><path d="M301 150v-5a5 5 0 0 1 10 0v5" fill="none" stroke="#9aa39f" stroke-width="2"/>`,[266,116,80,84])+dot(306,158,!f.cab)
+  +hs("toKitchen",t("toKitchenUp"),`<path d="M150 30v222M184 30v222" stroke="#6b4630" stroke-width="5"/>`+[0,1,2,3,4,5,6,7].map(i=>`<path d="M150 ${48+i*27}h34" stroke="#6b4630" stroke-width="4"/>`).join(""),[140,20,54,236])+lbl(167,18+12,t("toKitchenUp")),t("s_cellar"));
+}
+const SCENES={lobby:sLobby,fuse:sFuse,salon:sSalon,room:sRoom,kitchen:sKitchen,cellar:sCellar};
+
+function facade(open){
+  let w="";
+  for(let r=0;r<4;r++)for(let c=0;c<5;c++){
+    const x=94+c*46,y=96+r*44,lit=(r===1&&c===3)||(open&&r===0&&c===2),broken=(r===2&&c===0)||(r===0&&c===4);
+    w+=`<path d="M${x} ${y+32}V${y+12}a13 12 0 0 1 26 0V${y+32}Z" fill="${lit?"#f2c86b":"#081110"}" stroke="#8c7440" stroke-width="1.5"${lit?' class="flick" filter="url(#gl)"':""}/>`;
+    if(broken)w+=`<path d="M${x+3} ${y+14}l9 9 5-6 6 10" fill="none" stroke="#3b5a52" stroke-width="1.2"/>`;
+  }
+  return `<svg viewBox="0 0 400 300" role="img" aria-label="Hotel Saudade">${DEFS}<circle cx="345" cy="42" r="17" fill="#e9e2c8" opacity=".85"/><circle cx="353" cy="37" r="15" fill="#0e1c19"/>
+  <rect x="76" y="78" width="248" height="222" fill="#1c3a33"/><rect x="68" y="70" width="264" height="12" fill="#8c7440"/><rect x="76" y="270" width="248" height="14" fill="url(#az)" opacity=".85"/>${w}
+  <path d="M178 300V262a22 20 0 0 1 44 0V300Z" fill="${open?"#f2c86b":"#2b1b11"}" stroke="#d2ad5f" stroke-width="2"${open?' filter="url(#gl)"':""}/>
+  <path d="M150 70V56M250 70V56" stroke="#8c7440" stroke-width="2"/><rect x="112" y="26" width="176" height="32" rx="3" fill="#081110" stroke="#d2ad5f" stroke-width="1.5"/>
+  <text x="200" y="48" text-anchor="middle" font-family="Limelight,Georgia,serif" font-size="17" fill="#d2ad5f" letter-spacing="1">HOTEL SAU<tspan class="flick">D</tspan>ADE</text><rect y="298" width="400" height="2" fill="#3b5a52"/></svg>`;
+}
+
+/* ---------- views ---------- */
+function viewStart(){
+  const going=S.start&&!S.end;
+  return '<section class="start"><div class="pic">'+facade(false)+"</div><h1>"+t("title")+'</h1><p class="lede">'+t("tagline")+"</p>"
+  +(going?'<button class="btn pri wide" data-act="cont">'+t("cont")+" · "+t(S.lvl)+" · "+fmt(elapsed())+'</button><p class="or">'+t("newg")+"</p>":"")
+  +'<fieldset class="lv"><legend>'+t("lvl")+"</legend>"+["easy","normal","hard"].map(v=>'<button class="opt" data-act="lvl" data-v="'+v+'" aria-pressed="'+(pick===v)+'"><b>'+t(v)+"</b><small>"+t("d_"+v)+"</small></button>").join("")+"</fieldset>"
+  +'<button class="opt" style="width:100%;margin-bottom:6px" data-act="teaseT" aria-pressed="'+teasePick+'"><b>'+TEASE[S.lang].opt+" · "+(teasePick?"ON":"OFF")+"</b><small>"+TEASE[S.lang].optD+"</small></button>"
+  +'<button class="btn '+(going?"":"pri ")+'wide" data-act="start">'+t("start")+'</button><p class="small">♫ '+t("sound")+"</p></section>";
+}
+function viewScene(){
+  return '<section><div class="head"><h2>'+t("s_"+S.scene)+"</h2></div>"
+  +(S.lvl!=="hard"?'<p class="obj"><b>'+t("objLbl")+"</b> "+t(objective())+"</p>":"")
+  +'<div class="scene">'+SCENES[S.scene]()+'</div><p class="tap">'+t("tap")+"</p>"+bag()+"</section>";
+}
+function viewWin(){
+  return '<section class="win"><div class="pic">'+facade(true)+"</div><h1>"+t("win")+'</h1>'+(S.tease?'<p class="lede" style="color:var(--brass);font-weight:600">'+TEASE[S.lang].win+"</p>":"")+'<p class="lede">'+t("winText").replace("{t}",fmt(elapsed())).replace("{h}",S.used)+"</p>"+letter(t("epilogue")).replace('<p class="sig">— A.</p>',"")+"<p>"+t(S.lvl)+'</p><button class="btn pri wide" data-act="again">'+t("again")+"</button></section>";
+}
+
+/* ---------- sheets ---------- */
+function hintList(p){const h=t("h_"+p);return (p==="safe"||p==="scale")&&S.lvl!=="hard"?h.slice(0,2):h}
+function canHint(p){const s=S.hs[p]||0;if(s>=hintList(p).length)return false;if(E())return true;if(S.lvl==="normal")return s<1;return S.hardLeft>0}
+function hints(p){
+  const ok=canHint(p),left=S.lvl==="hard"?" ("+S.hardLeft+")":S.lvl==="normal"?" (1)":"";
+  return '<p class="msg" id="msg" aria-live="polite"></p><div class="hints">'+hintList(p).slice(0,S.hs[p]||0).map(h=>'<p class="hint">'+h+"</p>").join("")+'<button class="btn" data-act="hint" data-v="'+p+'"'+(ok?"":" disabled")+">"+(ok?t("hint")+left:t("noHints"))+"</button></div>";
+}
+const reward=(txt,k,item,let)=>'<div class="paper"><p>'+txt+"</p>"+(k?'<p class="frag">'+frag(k)+"</p><small>"+t("found")+"</small>":"")+"</div>"+(item?'<p class="item"><svg viewBox="0 0 24 24" aria-hidden="true">'+IP[item[0]]+"</svg>"+t("got")+" "+t(item[1])+"</p>":"")+(let||"");
+function sheetBody(id){
+  const f=S.f;
+  if(id==="safe"){
+    const led='<div class="ledger"><h3>'+t("ledger")+'</h3><div class="scroll"><table><thead><tr><th>'+t("h_g")+'</th><th class="n">'+t("h_r")+"</th><th>"+t("h_a")+"</th><th>"+t("h_d")+"</th></tr></thead><tbody>"
+    +REG[S.lvl].map(([nm,rm,a,d,st])=>"<tr><td>"+nm+(st?" ★":"")+'</td><td class="n">'+rm+"</td><td>"+date(a)+"</td><td>"+(d===0?"—":d<0?"<s>"+date(-d)+"</s>":date(d))+"</td></tr>").join("")
+    +"</tbody></table></div>"+(S.lvl==="hard"?"<small>"+t("staff")+"</small>":"")+"</div>"+letter(t("l1"),t(S.lvl==="hard"?"clueHard":"clue"));
+    return led+(f.safe?reward(t("safeWin"),"key",["fuse","i_fuse"]):'<p class="lede" style="margin-top:14px">'+t("safeLbl")+"</p>"+keypad(CODE[S.lvl].length)+hints("safe"));
+  }
+  if(id==="fuse"){
+    if(!f.fuse)return '<p class="lede">'+t("noFuse")+"</p>";
+    if(f.power)return reward(t("fuseWin"),"bulb");
+    const n=CFG[S.lvl].n;
+    return '<p class="lede">'+t("fuseIntro")+'</p><div class="panel" style="--n:'+n+'">'+S.li.cur.map((v,i)=>'<button class="bulb'+(v?" on":"")+'" data-act="bulb" data-v="'+i+'" aria-label="'+(i+1)+'" aria-pressed="'+!!v+'"></button>').join("")
+    +'</div><div class="row"><span>'+t("moves")+": <b>"+S.li.moves+'</b></span><button class="btn" data-act="reset">'+t("reset")+"</button></div>"+hints("fuse");
+  }
+  if(id==="toolbox")return reward(t("toolbox"),null,["crank","i_crank"],letter(t("l2")));
+  if(id==="music"){
+    if(f.music)return reward(t("musicWin"),"note",["key","i_key"],letter(t("l3")));
+    if(!f.crank)return '<p class="lede">'+t("noCrank")+"</p>"+hints("music");
+    return '<p class="lede">'+t("musicIntro")+'</p><div class="mbox"><div class="simon">'+[0,1,2,3].map(i=>'<button class="sk s'+i+'" id="k'+i+'" data-act="sim" data-v="'+i+'" aria-label="'+(i+1)+'"></button>').join("")
+    +'</div><div class="row"><button class="btn pri" data-act="listen">▶ '+t("listen")+"</button><span>"+t("notes")+': <b id="np">'+sim.pos+"</b> / "+S.sm.length+"</span></div></div>"+hints("music");
+  }
+  if(id==="tiles"){
+    if(f.tiles)return reward(t("tilesWin"),"tile",null,letter(t("l4")));
+    const {n,rin,rout}=S.tl;let g="";
+    for(let r=0;r<n;r++){
+      g+='<span class="arr" style="grid-row:'+(r+1)+';grid-column:1">'+(r===rin?"➜":"")+"</span>";
+      for(let c=0;c<n;c++){const i=r*n+c;g+='<button class="tile" data-act="tile" data-v="'+i+'" style="grid-row:'+(r+1)+";grid-column:"+(c+2)+'" aria-label="'+(i+1)+'">'+tileSvg(S.tl.base[i])+"</button>"}
+      g+='<span class="arr" style="grid-row:'+(r+1)+";grid-column:"+(n+2)+'">'+(r===rout?"➜":"")+"</span>";
+    }
+    return '<p class="lede">'+t("tilesIntro")+'</p><div class="tiles" id="tiles" style="--n:'+n+'">'+g+"</div>"+hints("tiles");
+  }
+  if(id==="door")return (f.mkey?'<p class="lede">'+t("doorIntro")+"</p>":'<p class="lede">'+t("noMkey")+"</p>")+plaque()+bag()+(f.mkey?keypad(4):"")+hints("door");
+  if(id==="tel")return '<p class="lede">'+t("telIntro")+'</p><div class="tg"><span class="lamp" id="lamp"></span><button class="btn pri" data-act="morse">▶ '+t("telPlay")+"</button></div>"
+    +(E()?'<p class="tape">'+t("tape")+" "+[...S.tg].map(d=>'<span class="mc">'+mc(MORSE[d])+"</span>").join(" &nbsp;/&nbsp; ")+"</p>":"")
+    +'<div class="chart"><h3>'+t("chart")+"</h3>"+[1,2,3,4,5,6,7,8,9,0].map(d=>"<span><b>"+d+'</b><span class="mc">'+mc(MORSE[d])+"</span></span>").join("")+"</div>"+hints("tel");
+  if(id==="kdoor")return '<p class="lede">'+t("kdoorIntro")+"</p>"+keypad(S.tg.length)+hints("kdoor");
+  if(id==="scale"){
+    if(f.scale)return reward(t("scaleWin"),null,["key","i_ckey"],letter(t("l5")));
+    const I={X:"sard",Y:"lemon",Z:"nata"},row=(tk,q)=>'<div class="eq'+(q?" q":"")+'">'+tk.map(x=>I[x]?'<svg viewBox="0 0 24 24" aria-hidden="true">'+IP[I[x]]+"</svg>":"<span>"+x+"</span>").join("")+"</div>";
+    return '<p class="lede">'+t("scaleIntro")+'</p><div class="recipe">'+scaleRows().map(r=>row(r)).join("")+row(scaleQ(),1)+"</div>"+keypad(String(scaleAns()).length)+hints("scale");
+  }
+  if(id==="cab"){
+    if(f.cab)return reward(t("cabWin"),null,["key","i_mkey"],letter(t("l6")));
+    const {n,m,hist}=S.mm;
+    return '<p class="lede">'+t("cabIntro").replace("{n}",n).replace("{m}",m)+"</p>"+keypad(n)
+      +'<div class="hist">'+hist.slice().reverse().map(([g,b,w])=>'<div class="hrow"><b>'+g+"</b><span>"+"●".repeat(b)+"○".repeat(w)+(b+w?"":"—")+"</span></div>").join("")+"</div>"+(hist.length?'<p class="small">'+t("tries")+": "+hist.length+"</p>":"")+hints("mm");
+  }
+  if(id==="slide"){
+    if(f.portrait)return '<div class="paper"><p>'+t("slideWin")+"</p></div>"+riddleBox()+'<p class="small">'+t("found")+"</p>";
+    const {n,a}=S.sl,w=300/n;
+    return '<p class="lede">'+t("slideIntro")+'</p><div class="slide" style="--n:'+n+'">'+a.map((k,i)=>k===n*n-1?'<span class="pc2 hole"></span>':'<button class="pc2" data-act="slide" data-v="'+i+'" aria-label="'+(k+1)+'"><svg viewBox="'+(k%n)*w+" "+Math.floor(k/n)*w+" "+w+" "+w+'" aria-hidden="true">'+PIC+"</svg>"+(E()?"<i>"+(k+1)+"</i>":"")+"</button>").join("")+"</div>"+hints("slide");
+  }
+  return "";
+}
+const TITLE={safe:"t_safe",fuse:"t_fuse",toolbox:"t_toolbox",music:"t_music",tiles:"t_tiles",door:"t_door",tel:"t_tel",kdoor:"t_kdoor",scale:"t_scale",cab:"t_cab",slide:"t_slide"};
+function renderSheet(){
+  const w=$("#sheet");
+  if(!sheet){w.classList.remove("open");document.body.style.overflow="";return}
+  $("#sh").innerHTML='<button class="x" data-act="close" aria-label="'+t("close")+'">✕</button><h2>'+t(TITLE[sheet])+"</h2>"+sheetBody(sheet);
+  w.classList.add("open");document.body.style.overflow="hidden";
+  if(sheet==="tiles"&&!S.f.tiles)updTiles();
+}
+function openSheet(id){
+  sheet=id;entry="";
+  if(id==="fuse"&&S.f.fuse&&!S.li)genLights();
+  if(id==="music"&&S.f.crank&&!S.sm)genSim();
+  if(id==="tiles"&&!S.tl)genTiles();
+  if((id==="tel"||id==="kdoor")&&!S.tg)S.tg=Array.from({length:CFG[S.lvl].tg},()=>1+rnd(9)).join("");
+  if(id==="scale"&&!S.sc)genScale();
+  if(id==="cab"&&!S.mm)genMM();
+  if(id==="slide"&&!S.sl)genSlide();
+  sim={pos:0,playing:false,heard:false};
+  save();renderSheet();$("#sh").scrollTop=0;
+}
+
+/* ---------- render ---------- */
+function stats(){
+  const e=$("#stats");
+  if(!S.start||S.view==="start"){e.innerHTML="";return}
+  e.innerHTML='<span>⏱ <b id="tm">'+fmt(elapsed())+"</b></span><span>"+t("hint")+": <b>"+S.used+"</b></span>";
+}
+function render(fade){
+  document.documentElement.lang=S.lang;document.title=t("title");
+  for(const b of document.querySelectorAll("#langs [data-act=lang]"))b.setAttribute("aria-pressed",b.dataset.v===S.lang);
+  $("#snd").setAttribute("aria-pressed",!!S.snd);
+  const a=$("#app"),v=S.view;
+  a.innerHTML=v==="start"?viewStart():v==="win"?viewWin():viewScene();
+  if(fade){a.classList.remove("fade");void a.offsetWidth;a.classList.add("fade")}
+  stats();renderSheet();
+}
+
+/* ---------- puzzles ---------- */
+function tog(a,i,n){const r=Math.floor(i/n),c=i%n;a[i]^=1;if(r>0)a[i-n]^=1;if(r<n-1)a[i+n]^=1;if(c>0)a[i-1]^=1;if(c<n-1)a[i+1]^=1}
+function genLights(){
+  const {n,k}=CFG[S.lvl];let a;
+  do{a=Array(n*n).fill(1);for(const i of shuffle([...a.keys()]).slice(0,k))tog(a,i,n)}while(a.every(Boolean));
+  S.li={init:a.slice(),cur:a.slice(),moves:0};
+}
+function genSim(){const s=[];while(s.length<CFG[S.lvl].len){const v=rnd(4);if(s.length>=2&&s[s.length-1]===v&&s[s.length-2]===v)continue;s.push(v)}S.sm=s}
+// tiles: bits N=1 E=2 S=4 W=8
+const OPP={1:4,2:8,4:1,8:2},MOV={1:[-1,0],2:[0,1],4:[1,0],8:[0,-1]};
+const rot1=m=>((m<<1)|(m>>3))&15;
+const eff=i=>{let m=S.tl.base[i];for(let k=0;k<S.tl.rot[i]%4;k++)m=rot1(m);return m};
+function walk(n,r0,r1){
+  const seen=new Set([r0*n]),p=[[r0,0]];let steps=0;
+  const dfs=(r,c)=>{if(++steps>20000)return false;if(r===r1&&c===n-1)return p.length>=n+1||n<4;
+    for(const [dr,dc] of shuffle([[0,1],[1,0],[-1,0],[0,-1]])){const a=r+dr,b=c+dc,k=a*n+b;if(a<0||a>=n||b<0||b>=n||seen.has(k))continue;seen.add(k);p.push([a,b]);if(dfs(a,b))return true;p.pop();seen.delete(k)}return false};
+  return dfs(r0,0)?p:null;
+}
+function genTiles(){
+  const n=CFG[S.lvl].t;let rin,rout,p=null;
+  while(!p){rin=rnd(n);rout=rnd(n);p=walk(n,rin,rout)}
+  const dir=([r,c],[a,b])=>a<r?1:b>c?2:a>r?4:8;
+  const base=Array.from({length:n*n},()=>[5,10,3,6,12,9][rnd(6)]);
+  p.forEach((cell,i)=>{const inn=i===0?8:dir(cell,p[i-1]),out=i===p.length-1?2:dir(cell,p[i+1]);base[cell[0]*n+cell[1]]=inn|out});
+  S.tl={n,rin,rout,base,rot:base.map(()=>0)};
+  do{S.tl.rot=base.map(()=>rnd(4))}while(trace().ok);
+}
+function trace(){
+  const {n,rin,rout}=S.tl,lit=new Set();let r=rin,c=0,from=8;
+  while(lit.size<=n*n){
+    const i=r*n+c,m=eff(i);if(!(m&from))break;lit.add(i);
+    const out=m&~from,[dr,dc]=MOV[out]||[0,0];
+    if(!MOV[out])break;
+    const a=r+dr,b=c+dc;
+    if(a<0||a>=n||b<0||b>=n)return{lit,ok:out===2&&c===n-1&&r===rout};
+    if(lit.has(a*n+b))break;
+    r=a;c=b;from=OPP[out];
+  }
+  return{lit,ok:false};
+}
+function tileSvg(m){
+  const seg={1:"M50 50V0",2:"M50 50H100",4:"M50 50V100",8:"M50 50H0"};
+  return '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#f4f1e8"/><path d="M0 18A18 18 0 0 0 18 0H0zM82 0a18 18 0 0 0 18 18V0zM100 82a18 18 0 0 0-18 18h18zM18 100A18 18 0 0 0 0 82v18z" fill="#9db6dc"/><rect x="1" y="1" width="98" height="98" fill="none" stroke="#c9c2ad" stroke-width="2"/>'
+  +[1,2,4,8].filter(b=>m&b).map(b=>'<path class="pp" d="'+seg[b]+'"/>').join("")+'<circle class="pc" cx="50" cy="50" r="10"/></svg>';
+}
+function updTiles(){
+  const {lit}=trace();
+  document.querySelectorAll(".tile").forEach(b=>{const i=+b.dataset.v;b.firstChild.style.transform="rotate("+S.tl.rot[i]*90+"deg)";b.classList.toggle("lit",lit.has(i))});
+}
+function genScale(){
+  const hi=E()?6:9,v=shuffle([1,2,3,4,5,6,7,8,9].filter(x=>x<=hi)).slice(0,3);S.sc={x:v[0],y:v[1],z:v[2]};
+}
+function scaleRows(){
+  const {x,y,z}=S.sc;
+  if(E())return [["X","+","X","=",2*x],["X","+","Y","=",x+y],["Y","+","Z","=",y+z]];
+  if(S.lvl==="normal")return [["X","+","X","+","Y","=",2*x+y],["X","+","Y","=",x+y],["Z","+","Z","+","Y","=",2*z+y]];
+  return [["X","+","Y","+","Y","=",x+2*y],["X","+","X","+","Z","=",2*x+z],["Y","+","Z","+","Z","=",y+2*z]];
+}
+function scaleQ(){return E()?["X","+","Y","+","Z","=","?"]:S.lvl==="normal"?["Z","+","X","+","X","=","?"]:["X","+","Y","×","Z","=","?"]}
+function scaleAns(){const {x,y,z}=S.sc||{x:0,y:0,z:0};return E()?x+y+z:S.lvl==="normal"?z+2*x:x+y*z}
+function genMM(){const {mn,mm}=CFG[S.lvl];S.mm={n:mn,m:mm,code:shuffle(Array.from({length:mm},(_,i)=>String(i+1))).slice(0,mn).join(""),hist:[]}}
+function mmTry(){
+  const {n,m,code}=S.mm,g=entry;
+  if(g.length!==n||new Set(g).size!==n||[...g].some(c=>c<"1"||c>String(m))){buzz();msg(t("mmBad").replace("{n}",n).replace("{m}",m));return}
+  let b=0,w=0;for(let i=0;i<n;i++){if(g[i]===code[i])b++;else if(code.includes(g[i]))w++}
+  S.mm.hist.push([g,b,w]);entry="";
+  if(b===n){solve("cab");return}
+  tone(b?440:220,.12,"square");if(Math.random()<.5)tease("bad");save();renderSheet();
+}
+const PIC=(()=>{let b="";for(let i=0;i<20;i++){const p=i*15;b+=`<rect x="${p}" y="0" width="15" height="15" fill="${i%2?"#dfe6f2":"#3f6fb5"}"/><rect x="${p}" y="285" width="15" height="15" fill="${i%2?"#3f6fb5":"#dfe6f2"}"/><rect x="0" y="${p}" width="15" height="15" fill="${i%2?"#dfe6f2":"#3f6fb5"}"/><rect x="285" y="${p}" width="15" height="15" fill="${i%2?"#3f6fb5":"#dfe6f2"}"/>`}
+  return `<rect width="300" height="300" fill="#22324e"/><rect x="15" y="15" width="270" height="270" fill="#2c4470"/><circle cx="150" cy="140" r="110" fill="#3a5a8a" opacity=".5"/>`+b
+  +`<path d="M150 46c-52 0-64 46-56 92 6 34 18 60 56 60s50-26 56-60c8-46-4-92-56-92z" fill="#2a1a12"/><circle cx="150" cy="122" r="42" fill="#e0c7a6"/><path d="M110 104c10-34 70-34 80 0-14-14-66-14-80 0z" fill="#2a1a12"/>`
+  +`<circle cx="135" cy="120" r="4" fill="#2a1a12"/><circle cx="165" cy="120" r="4" fill="#2a1a12"/><path d="M138 142q12 9 24 0" stroke="#9a4a3a" stroke-width="3" fill="none"/><circle cx="124" cy="134" r="6" fill="#e8a89a" opacity=".5"/><circle cx="176" cy="134" r="6" fill="#e8a89a" opacity=".5"/>`
+  +`<circle cx="190" cy="84" r="12" fill="#c9483f"/><circle cx="190" cy="84" r="5" fill="#f2c86b"/><path d="M60 285c6-60 46-90 90-90s84 30 90 90z" fill="#4a7cc4"/><path d="M122 200l28 26 28-26" fill="#efe6d2"/><circle cx="150" cy="238" r="7" fill="#d2ad5f"/>`
+  +`<text x="150" y="272" text-anchor="middle" font-family="Limelight,Georgia,serif" font-size="22" fill="#d2ad5f">AMÉLIA · 1951</text>`})();
+function genSlide(){
+  const {sl:n,sm}=CFG[S.lvl],a=[...Array(n*n).keys()];let e=n*n-1,prev=-1;
+  do{for(let k=0;k<sm;k++){const r=Math.floor(e/n),c=e%n,nb=[r>0?e-n:-1,r<n-1?e+n:-1,c>0?e-1:-1,c<n-1?e+1:-1].filter(x=>x>=0&&x!==prev);const j=nb[rnd(nb.length)];[a[e],a[j]]=[a[j],a[e]];prev=e;e=j}}while(a.every((v,i)=>v===i));
+  S.sl={n,a};
+}
+function slideMove(i){
+  const {n,a}=S.sl,e=a.indexOf(n*n-1),r=Math.floor(i/n),c=i%n,er=Math.floor(e/n),ec=e%n;
+  if(Math.abs(r-er)+Math.abs(c-ec)!==1)return;
+  [a[i],a[e]]=[a[e],a[i]];tone(330,.05,"square");
+  if(a.every((v,k)=>v===k)){solve("slide");return}
+  save();renderSheet();
+}
+let telBusy=false;
+async function morse(){
+  if(telBusy)return;telBusy=true;const u=CFG[S.lvl].u;
+  const on=async d=>{const l=$("#lamp");if(l)l.classList.add("on");tone(700,d/1000,"sine");await sleep(d);if(l)l.classList.remove("on")};
+  await sleep(300);
+  for(const d of S.tg){if(sheet!=="tel")break;for(const c of MORSE[d]){if(sheet!=="tel")break;await on(c==="."?u:3*u);await sleep(u)}await sleep(3*u)}
+  telBusy=false;
+}
+function flash(i,d){tone(FREQ[i],d/1000);const el=$("#k"+i);if(el){el.classList.add("on");setTimeout(()=>el.classList.remove("on"),d)}}
+async function play(){
+  if(sim.playing)return;sim.playing=true;sim.pos=0;const np=$("#np");if(np)np.textContent=0;msg("");
+  const sp=CFG[S.lvl].spd;await sleep(250);
+  for(const v of S.sm){if(sheet!=="music")break;flash(v,sp*.65);await sleep(sp)}
+  sim.playing=false;sim.heard=true;msg(t("yourTurn"));
+}
+function simPress(i){
+  if(sim.playing)return;
+  if(!sim.heard){msg(t("listenFirst"));return}
+  if(i===S.sm[sim.pos]){flash(i,260);sim.pos++;const np=$("#np");if(np)np.textContent=sim.pos;if(sim.pos===S.sm.length){sim.playing=true;setTimeout(()=>solve("music"),350)}}
+  else{buzz();tease("bad");sim.pos=0;const np=$("#np");if(np)np.textContent=0;msg(t("wrongNote"))}
+}
+function keyIn(v){
+  const n=codeLen(),d=$("#disp");
+  if(v==="del")entry=entry.slice(0,-1);
+  else if(v==="ok"){
+    if(sheet==="cab"){mmTry();return}
+    if(entry===target()){solve(sheet);return}
+    buzz();tease("bad");msg(t({safe:"wrong",kdoor:"kdoorWrong",scale:"scaleWrong"}[sheet]||"doorWrong"));entry="";
+    if(d){d.classList.remove("bad");void d.offsetWidth;d.classList.add("bad")}
+  }else if(entry.length<n){entry+=v;tone(880,.06,"square")}
+  if(d)d.innerHTML=slots(n);
+}
+function solve(p){
+  const f=S.f;chime();if(p!=="kdoor"&&p!=="door")tease("good");
+  if(p==="safe"){f.safe=1;f.fuse=1}
+  if(p==="fuse")f.power=1;
+  if(p==="music"){f.music=1;f.key312=1}
+  if(p==="tiles")f.tiles=1;
+  if(p==="scale"){f.scale=1;f.ckey=1}
+  if(p==="cab"){f.cab=1;f.mkey=1}
+  if(p==="slide")f.portrait=1;
+  if(p==="kdoor"){f.kitchen=1;sheet=null;save();toast(t("opened"));go("kitchen");return}
+  if(p==="door"){S.end=Date.now();S.view="win";sheet=null;save();render(true);window.scrollTo(0,0);return}
+  save();render();$("#sh").scrollTop=0;
+}
+function useHint(p){if(!canHint(p))return;S.hs[p]=(S.hs[p]||0)+1;S.used++;if(S.lvl==="hard")S.hardLeft--;save();render();const h=$("#sh .hints");if(h)h.scrollIntoView({block:"nearest"})}
+function go(sc){S.scene=sc;save();render(true);window.scrollTo(0,0)}
+function spot(v){
+  const f=S.f;
+  switch(v){
+    case "register":case "safe":openSheet("safe");break;
+    case "portrait":toast(t("portrait"));break;
+    case "clock":toast(t("clock"));break;
+    case "mirror":toast(t("mirror"));break;
+    case "service":go("fuse");break;
+    case "stairs":go("salon");break;
+    case "toLobby":go("lobby");break;
+    case "toSalon":go("salon");break;
+    case "front":openSheet("door");break;
+    case "box":openSheet("fuse");break;
+    case "toolbox":if(!f.crank){f.crank=1;chime()}openSheet("toolbox");render();break;
+    case "music":openSheet("music");break;
+    case "toRoom":if(!f.key312){buzz();toast(t("lockedRoom"))}else go("room");break;
+    case "jewel":openSheet("tiles");break;
+    case "tel":if(!f.power){toast(t("noPowerTel"))}else openSheet("tel");break;
+    case "kdoor":if(f.kitchen)go("kitchen");else openSheet("kdoor");break;
+    case "toFuse":go("fuse");break;
+    case "scale":openSheet("scale");break;
+    case "trap":if(f.ckey)go("cellar");else{buzz();toast(t("trapLocked"))}break;
+    case "toKitchen":go("kitchen");break;
+    case "cab":openSheet("cab");break;
+    case "paint":openSheet("slide");break;
+  }
+}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b||b.disabled)return;
+  const a=b.dataset.act,v=b.dataset.v;
+  if(a==="bg"){if(e.target===b){sheet=null;renderSheet()}return}
+  if(S.snd&&S.view!=="start"&&!amb)ambient(true);
+  if(a==="lang"){S.lang=v;save();render()}
+  else if(a==="snd"){S.snd=!S.snd;save();ambient(S.snd&&S.view!=="start");render()}
+  else if(a==="lvl"){pick=v;render()}
+  else if(a==="teaseT"){teasePick=!teasePick;if(S.start&&!S.end){S.tease=teasePick;save()}render()}
+  else if(a==="start"){const l=S.lang,s=S.snd;S=fresh(l);S.snd=s;S.lvl=pick;S.tease=teasePick;S.start=Date.now();S.view="scene";sheet=null;save();if(S.snd)ambient(true);render(true);window.scrollTo(0,0)}
+  else if(a==="cont"){S.view="scene";if(S.snd)ambient(true);render(true)}
+  else if(a==="spot")spot(v);
+  else if(a==="close"){sheet=null;renderSheet()}
+  else if(a==="hint")useHint(v);
+  else if(a==="key")keyIn(v);
+  else if(a==="bulb"){tog(S.li.cur,+v,CFG[S.lvl].n);S.li.moves++;tone(660,.05,"square");if(S.li.cur.every(Boolean))solve("fuse");else{save();renderSheet()}}
+  else if(a==="reset"){S.li.cur=S.li.init.slice();S.li.moves=0;save();renderSheet()}
+  else if(a==="listen")play();
+  else if(a==="morse")morse();
+  else if(a==="slide")slideMove(+v);
+  else if(a==="sim")simPress(+v);
+  else if(a==="tile"){const i=+v;S.tl.rot[i]++;tone(520,.05,"square");updTiles();if(trace().ok)setTimeout(()=>solve("tiles"),450);else save()}
+  else if(a==="again"){const l=S.lang,s=S.snd;S=fresh(l);S.snd=s;pick=S.lvl;ambient(false);save();render(true);window.scrollTo(0,0)}
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&sheet){sheet=null;renderSheet();return}
+  const g=e.target.closest&&e.target.closest(".hs");
+  if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();g.dispatchEvent(new MouseEvent("click",{bubbles:true}))}
+});
+setInterval(()=>{const e=$("#tm");if(e&&S.start&&!S.end)e.textContent=fmt(elapsed())},1000);
+render();
+}
+</script>
+</body>
+</html>
