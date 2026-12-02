@@ -459,11 +459,16 @@ function viewWin(){
 }
 
 /* ---------- sheets ---------- */
-function hintList(p){const h=t("h_"+p);return (p==="safe"||p==="scale")&&S.lvl!=="hard"?h.slice(0,2):h}
+const LT={3:[["3","2, 3"],["2","1, 2, 3"],["2, 3","1"],["1","1, 2"],["1, 3","1, 3"],["1, 2","3"],["1, 2, 3","2"]],5:[["1, 2, 3","2"],["1, 2, 4, 5","3"],["1, 3, 4","5"],["1, 5","4, 5"],["2, 3, 5","1"],["2, 4","2, 5"],["3, 4, 5","4"]]};
+const LTX={fr:["S’il reste des ampoules éteintes dans la dernière rangée, touche dans la rangée du HAUT les ampoules indiquées, puis refais la méthode (toucher sous chaque ampoule éteinte, rangée par rangée). Positions comptées de gauche à droite.","Éteintes en bas","Touche en haut","Sur cette grille, la méthode suffit toujours : à la fin, la dernière rangée s’allume toute seule."],
+en:["If bulbs are still dark in the bottom row, tap the listed bulbs in the TOP row, then repeat the method (tap below each dark bulb, row by row). Positions counted from the left.","Dark at the bottom","Tap at the top","On this grid the method always works: the bottom row lights up by itself at the end."],
+pt:["Se ainda houver lâmpadas apagadas na última linha, toca na linha de CIMA nas lâmpadas indicadas e depois repete o método (tocar por baixo de cada lâmpada apagada, linha a linha). Posições contadas da esquerda.","Apagadas em baixo","Toca em cima","Nesta grelha o método funciona sempre: no fim, a última linha acende-se sozinha."]};
+function fuseTable(){const n=CFG[S.lvl].n,x=LTX[S.lang];if(!LT[n])return x[3];return x[0]+'<table style="margin-top:8px;font-size:15px"><thead><tr><th>'+x[1]+"</th><th>"+x[2]+"</th></tr></thead><tbody>"+LT[n].map(([a,b])=>"<tr><td>"+a+"</td><td>"+b+"</td></tr>").join("")+"</tbody></table>"}
+function hintList(p){const h=t("h_"+p);if(p==="fuse")return [...h,fuseTable()];return (p==="safe"||p==="scale")&&S.lvl!=="hard"?h.slice(0,2):h}
 function canHint(p){const s=S.hs[p]||0;if(s>=hintList(p).length)return false;if(E())return true;if(S.lvl==="normal")return s<1;return S.hardLeft>0}
 function hints(p){
   const ok=canHint(p),left=S.lvl==="hard"?" ("+S.hardLeft+")":S.lvl==="normal"?" (1)":"";
-  return '<p class="msg" id="msg" aria-live="polite"></p><div class="hints">'+hintList(p).slice(0,S.hs[p]||0).map(h=>'<p class="hint">'+h+"</p>").join("")+'<button class="btn" data-act="hint" data-v="'+p+'"'+(ok?"":" disabled")+">"+(ok?t("hint")+left:t("noHints"))+"</button></div>";
+  return '<p class="msg" id="msg" aria-live="polite"></p><div class="hints">'+hintList(p).slice(0,S.hs[p]||0).map(h=>'<div class="hint">'+h+"</div>").join("")+'<button class="btn" data-act="hint" data-v="'+p+'"'+(ok?"":" disabled")+">"+(ok?t("hint")+left:t("noHints"))+"</button></div>";
 }
 const reward=(txt,k,item,let)=>'<div class="paper"><p>'+txt+"</p>"+(k?'<p class="frag">'+frag(k)+"</p><small>"+t("found")+"</small>":"")+"</div>"+(item?'<p class="item"><svg viewBox="0 0 24 24" aria-hidden="true">'+IP[item[0]]+"</svg>"+t("got")+" "+t(item[1])+"</p>":"")+(let||"");
 function sheetBody(id){
