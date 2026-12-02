@@ -162,9 +162,29 @@ s{color:#8a2a22}
 .jl h3{margin:6px 0;color:var(--brass);font-size:17px}
 .keep{display:flex;gap:12px;align-items:flex-start;margin:10px 0;padding:10px 12px;background:#f4ecd8;color:#3a2a1a;border-radius:4px;font-size:16px}
 .keep svg{flex:none;width:40px;height:40px}
+.tick{transform-origin:205px 52px;animation:tk 4s linear infinite}
+@keyframes tk{to{transform:rotate(360deg)}}
+.pegs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:360px;margin:16px auto 8px}
+.peg{min-height:180px;display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;gap:3px;padding:8px 4px 14px;border-radius:10px;border:2px solid var(--line);background:#1b2f2b linear-gradient(0deg,#d2ad5f 0 6px,transparent 6px)}
+.peg.sel{border-color:var(--brass);box-shadow:0 0 0 2px var(--brass)}
+.sc{height:20px;border-radius:5px;border:2px solid #1a100a;flex:none}
+.mat{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;max-width:330px;margin:16px auto}
+.mat i{width:7px;height:46px;border-radius:3px;background:linear-gradient(#c9483f 0 10px,#e6d3a8 10px)}
+.su{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));max-width:320px;margin:16px auto;border:3px solid #2f5fa8;background:#f4f1e8}
+.su button{aspect-ratio:1;border:1px solid #9db6dc;background:none;font:600 22px Spectral,serif;color:#2f5fa8;padding:0}
+.su .gv{color:#2a2418;background:#e3e9f3}
+.su .br{border-right:3px solid #2f5fa8}.su .bb{border-bottom:3px solid #2f5fa8}
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:340px;margin:14px auto}
+.slot{aspect-ratio:1;border:2px dashed #8c7440;border-radius:8px;display:grid;place-items:center;font-size:13px;color:var(--dim)}
+.slot svg{width:70%;height:auto}
+.eggk{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.eggk button{width:66px;padding:6px 4px;border-radius:10px;border:1px solid var(--line);background:#f4ecd8;color:#2a2418;font-size:13px}
+.eggk svg{width:36px;height:36px;display:block;margin:0 auto 2px}
+.nb .rd p{margin:2px 0;font-size:16px;line-height:24px}
+.plaque p{text-wrap:pretty}
 .flick{animation:fl 5s infinite}
 @keyframes fl{0%,44%,48%,53%,100%{opacity:1}46%{opacity:.15}51%{opacity:.35}}
-@media(prefers-reduced-motion:reduce){.glint{animation:none;opacity:.8}.flick,.dot,.disp.bad,main.fade,.sh{animation:none}.tile svg{transition:none}}
+@media(prefers-reduced-motion:reduce){.tick{animation:none}.glint{animation:none;opacity:.8}.flick,.dot,.disp.bad,main.fade,.sh{animation:none}.tile svg{transition:none}}
 </style>
 </head>
 <body>
@@ -194,7 +214,12 @@ Object.assign(L.pt,{s_kitchen:"Cozinha",s_cellar:"Adega",toKitchen:"Cozinha →"
 Object.assign(L.fr,{t_keep:"Un souvenir oublié",keepCount:"Souvenirs des clients",journal:"Journal",t_journal:"Ton journal",jLetters:"Lettres d’Amélia",jKeeps:"Souvenirs des clients",l1b:"Mes clients ne sont jamais vraiment partis : chacun a oublié quelque chose ici. Si tu retrouves leurs affaires, ils pourront enfin s’en aller.",endAll:"Tu poses les souvenirs sur le comptoir. Une à une, toutes les fenêtres de l’hôtel s’allument… puis s’éteignent. Cette fois, ils sont tous partis. Amélia aussi.",endSome:"Il reste des souvenirs dans l’hôtel ({k}/{n}). Certains clients attendent encore…",k_glove:"Un gant de dentelle. Étiquette : « C. Mendes, ch. 112 ». Clara attendait un fiancé qui n’est jamais venu. Elle n’a jamais voulu rendre sa chambre.",k_score:"Une partition annotée : « H. Dubois, ch. 507 ». Henri jouait au salon tous les soirs, avec le mari d’Amélia au piano.",k_fan:"Un éventail peint d’azulejos : « L. Faro, ch. 403 ». Lúcia venait chaque novembre depuis trente ans. Cette fois, elle est restée.",k_pipe:"Une pipe encore tiède. « J. Holt, ch. 308 ». James réparait tout dans l’hôtel, même ce qui n’était pas cassé.",k_watch:"Une montre à gousset arrêtée à 3 h 12. « P. Weber, ch. 601 ». Paul avait noté son départ. Puis il l’a barré, à l’encre."});
 Object.assign(L.en,{t_keep:"A forgotten keepsake",keepCount:"Guests’ keepsakes",journal:"Journal",t_journal:"Your journal",jLetters:"Amélia’s letters",jKeeps:"Guests’ keepsakes",l1b:"My guests never really left: each of them forgot something here. If you find their things, they will finally be able to go.",endAll:"You lay the keepsakes on the counter. One by one, every window of the hotel lights up… then goes dark. This time they have all left. Amélia too.",endSome:"Some keepsakes are still in the hotel ({k}/{n}). A few guests are still waiting…",k_glove:"A lace glove. Tag: “C. Mendes, rm 112”. Clara was waiting for a fiancé who never came. She never gave her room back.",k_score:"An annotated score: “H. Dubois, rm 507”. Henri played in the salon every evening, with Amélia’s husband at the piano.",k_fan:"A fan painted with azulejos: “L. Faro, rm 403”. Lúcia came every November for thirty years. This time, she stayed.",k_pipe:"A pipe, still warm. “J. Holt, rm 308”. James fixed everything in the hotel, even what wasn’t broken.",k_watch:"A pocket watch stopped at 3:12. “P. Weber, rm 601”. Paul had written down his departure. Then he crossed it out, in ink."});
 Object.assign(L.pt,{t_keep:"Uma recordação esquecida",keepCount:"Recordações dos hóspedes",journal:"Diário",t_journal:"O teu diário",jLetters:"Cartas da Amélia",jKeeps:"Recordações dos hóspedes",l1b:"Os meus hóspedes nunca partiram de verdade: cada um esqueceu aqui alguma coisa. Se encontrares as coisas deles, vão finalmente poder ir embora.",endAll:"Pousas as recordações no balcão. Uma a uma, todas as janelas do hotel acendem-se… e depois apagam-se. Desta vez, foram todos embora. A Amélia também.",endSome:"Ainda há recordações no hotel ({k}/{n}). Alguns hóspedes continuam à espera…",k_glove:"Uma luva de renda. Etiqueta: «C. Mendes, qto. 112». A Clara esperava um noivo que nunca chegou. Nunca quis entregar o quarto.",k_score:"Uma partitura anotada: «H. Dubois, qto. 507». O Henri tocava no salão todas as noites, com o marido da Amélia ao piano.",k_fan:"Um leque pintado de azulejos: «L. Faro, qto. 403». A Lúcia vinha todos os novembros há trinta anos. Desta vez, ficou.",k_pipe:"Um cachimbo ainda morno. «J. Holt, qto. 308». O James consertava tudo no hotel, até o que não estava avariado.",k_watch:"Um relógio de bolso parado às 3h12. «P. Weber, qto. 601». O Paul tinha anotado a partida. Depois riscou-a, a tinta."});
-const KEEP={easy:["glove","score","fan"],normal:["glove","score","fan","pipe"],hard:["glove","score","fan","pipe","watch"]};
+Object.assign(L.fr,{h_hanoi:["Avec 3 valises : petite à droite, moyenne au milieu, petite sur la moyenne, grande à droite… puis recommence le même schéma.","La plus petite valise bouge un coup sur deux, toujours dans le même sens de rotation."],nothing:"Rien d’autre ici.",d_keyrack:"Douze crochets, neuf clés rouillées. Aucune ne te sert.",d_stove:"La cuisinière est froide depuis 1987.",d_chair:"Un fauteuil profond. Rien sous le coussin… cette fois.",d_window:"Dehors, Lisbonne dort sous la pluie.",allKeeps:"Les cinq souvenirs sont réunis. Dans le hall, quelque chose s’est remis en marche… tic, tac.",t_egg:"Le passage derrière l’horloge",eggIntro:"L’horloge pivote. Derrière, une petite pièce avec cinq chaises vides. Pose chaque souvenir sur une chaise, dans l’ordre où son propriétaire est arrivé à l’hôtel.",eggWrong:"Les chaises tremblent, les souvenirs retombent. Ce n’est pas le bon ordre.",h_egg:["Chaque souvenir porte le nom de son propriétaire : relis ton journal.","Les dates d’arrivée sont dans le registre de la réception."],eggWin:"Tu nous as tous réunis : James, Clara, Paul, Henri, Lúcia… et moi. Merci de nous avoir tenu compagnie une dernière nuit. Tu peux partir, maintenant. Nous aussi.",endEgg:"En sortant, tu entends derrière toi un air de violon et des rires. Sur le perron, quelqu’un a laissé une rose et un mot : « Obrigada. »",secretEnd:"Fin secrète",uCount:"Épreuves inutiles réussies",t_hanoi:"Les valises du concierge",hanoiIntro:"Un chariot plein de valises, de la plus grande à la plus petite. Déplace toute la pile sur le dernier chariot. Une seule valise à la fois, et jamais une grande sur une petite.",hanoiTap:"Touche un chariot pour prendre la valise du dessus, puis un autre pour la poser.",hanoiBad:"Pas une grande valise sur une petite !",best:"Minimum possible",u_hanoi:"Bravo, toutes les valises sont rangées sur le dernier chariot. Ça ne te servira à rien.",t_nim:"Les allumettes du fantôme",nimIntro:"Une boîte d’allumettes sur la table. Une voix murmure : « Chacun son tour, prends 1, 2 ou 3 allumettes. Celui qui prend la dernière a perdu. » Tu commences.",take:"Prendre",ghostTook:"Le fantôme en prend {n}.",nimLose:"Tu as pris la dernière… Le fantôme ricane. On recommence.",h_nim:["Essaie de laisser au fantôme un multiple de 4, plus 1 (5, 9, 13…).","Si le fantôme prend x allumettes, prends 4 − x."],u_nim:"Tu as battu le fantôme aux allumettes. Bravo… mais ça ne te servira strictement à rien.",t_sudo:"La malle au pied du lit",sudoIntro:"Le couvercle de la malle est un carré de chiffres. Chaque ligne, chaque colonne et chaque bloc doivent contenir chaque chiffre une seule fois. Touche une case pour changer son chiffre.",h_sudo:["Cherche une ligne ou une colonne où il ne manque qu’un seul chiffre.","Dans chaque bloc, regarde quels chiffres manquent et où ils peuvent aller."],u_sudo:"Bravo, la malle s’ouvre… Elle est vide. Ça ne te servira à rien.",ridHead:"Dans l’ordre de ce que j’aimais :",ridNote:"(« toucher » = être juste à côté dans l’ordre)",rid:["La musique passe avant la clé et avant la lumière.","L’azulejo n’est ni le premier, ni le dernier.","La clé touche l’azulejo.","La lumière ne touche jamais l’azulejo."],h_door:["Il te faut la clé maîtresse (cave) et les quatre règles trouvées dans le coffret du portrait (salon).","Commence par la règle de la musique : elle ne peut être qu’à une seule place. Ensuite, essaie l’azulejo en 2e, puis en 3e position.","Chiffres romains : I = 1, II = 2, IV = 4, VII = 7, IX = 9."],k_pipe:"Une pipe. « J. Holt, ch. 308 ». James réparait tout dans l’hôtel, même ce qui n’était pas cassé. Il disait qu’il reviendrait toujours.",k_watch:"Une montre à gousset arrêtée à 3 h 12. « P. Weber, ch. 601 ». Pour Paul, le temps s’est arrêté ici, une nuit de novembre."});
+Object.assign(L.en,{h_hanoi:["With 3 suitcases: small to the right, medium to the middle, small onto medium, big to the right… then repeat the pattern.","The smallest suitcase moves every other turn, always in the same circular direction."],nothing:"Nothing else here.",d_keyrack:"Twelve hooks, nine rusty keys. None of them helps you.",d_stove:"The stove has been cold since 1987.",d_chair:"A deep armchair. Nothing under the cushion… this time.",d_window:"Outside, Lisbon sleeps in the rain.",allKeeps:"All five keepsakes are together. Back in the lobby, something has started again… tick, tock.",t_egg:"The passage behind the clock",eggIntro:"The clock swings open. Behind it, a small room with five empty chairs. Place each keepsake on a chair, in the order its owner arrived at the hotel.",eggWrong:"The chairs shake and the keepsakes fall. Wrong order.",h_egg:["Each keepsake carries its owner’s name: reread your journal.","Arrival dates are in the register at reception."],eggWin:"You brought us all together: James, Clara, Paul, Henri, Lúcia… and me. Thank you for keeping us company one last night. You can go now. So can we.",endEgg:"As you step out, you hear a violin and laughter behind you. On the doorstep, someone has left a rose and a note: “Obrigada.”",secretEnd:"Secret ending",uCount:"Pointless trials completed",t_hanoi:"The porter’s suitcases",hanoiIntro:"A trolley full of suitcases, biggest to smallest. Move the whole stack to the last trolley. One suitcase at a time, never a big one on a small one.",hanoiTap:"Tap a trolley to pick up its top suitcase, then another to put it down.",hanoiBad:"Not a big suitcase on a small one!",best:"Fewest possible",u_hanoi:"Well done, every suitcase is on the last trolley. It won’t help you at all.",t_nim:"The ghost’s matches",nimIntro:"A box of matches on the table. A voice whispers: “Take turns, 1, 2 or 3 matches. Whoever takes the last one loses.” You go first.",take:"Take",ghostTook:"The ghost takes {n}.",nimLose:"You took the last one… The ghost cackles. Again.",h_nim:["Try to leave the ghost a multiple of 4, plus 1 (5, 9, 13…).","If the ghost takes x matches, take 4 − x."],u_nim:"You beat the ghost at matches. Well done… but it won’t help you in the slightest.",t_sudo:"The trunk at the foot of the bed",sudoIntro:"The trunk lid is a square of numbers. Every row, column and block must hold each digit exactly once. Tap a square to change its digit.",h_sudo:["Look for a row or column missing just one digit.","In each block, check which digits are missing and where they can go."],u_sudo:"Well done, the trunk opens… It’s empty. It won’t help you at all.",ridHead:"In the order of what I loved:",ridNote:"(“touching” = right next to each other in the order)",rid:["Music comes before the key and before the light.","The azulejo is neither first nor last.","The key touches the azulejo.","The light never touches the azulejo."],h_door:["You need the master key (cellar) and the four rules found in the portrait box (salon).","Start with the music rule: it fits in only one place. Then try the azulejo second, then third.","Roman numerals: I = 1, II = 2, IV = 4, VII = 7, IX = 9."],k_pipe:"A pipe. “J. Holt, rm 308”. James fixed everything in the hotel, even what wasn’t broken. He always said he’d come back.",k_watch:"A pocket watch stopped at 3:12. “P. Weber, rm 601”. For Paul, time stopped here, one November night."});
+Object.assign(L.pt,{h_hanoi:["Com 3 malas: a pequena para a direita, a média para o meio, a pequena em cima da média, a grande para a direita… e repete o padrão.","A mala mais pequena mexe-se uma jogada sim, outra não, sempre no mesmo sentido."],nothing:"Mais nada aqui.",d_keyrack:"Doze ganchos, nove chaves enferrujadas. Nenhuma te serve.",d_stove:"O fogão está frio desde 1987.",d_chair:"Um cadeirão fundo. Nada debaixo da almofada… desta vez.",d_window:"Lá fora, Lisboa dorme à chuva.",allKeeps:"As cinco recordações estão reunidas. No átrio, algo voltou a trabalhar… tique, taque.",t_egg:"A passagem atrás do relógio",eggIntro:"O relógio roda. Atrás, uma pequena sala com cinco cadeiras vazias. Põe cada recordação numa cadeira, pela ordem em que o dono chegou ao hotel.",eggWrong:"As cadeiras tremem e as recordações caem. Ordem errada.",h_egg:["Cada recordação tem o nome do dono: relê o teu diário.","As datas de chegada estão no livro de registos da receção."],eggWin:"Juntaste-nos a todos: o James, a Clara, o Paul, o Henri, a Lúcia… e eu. Obrigada por nos fazeres companhia uma última noite. Já podes ir. Nós também.",endEgg:"Ao sair, ouves atrás de ti um violino e gargalhadas. No degrau da porta, alguém deixou uma rosa e um bilhete: «Obrigada.»",secretEnd:"Final secreto",uCount:"Provas inúteis concluídas",t_hanoi:"As malas do porteiro",hanoiIntro:"Um carrinho cheio de malas, da maior para a mais pequena. Passa a pilha toda para o último carrinho. Uma mala de cada vez, e nunca uma grande em cima de uma pequena.",hanoiTap:"Toca num carrinho para pegar na mala de cima e depois noutro para a pousar.",hanoiBad:"Nada de mala grande em cima de uma pequena!",best:"Mínimo possível",u_hanoi:"Parabéns, as malas estão todas no último carrinho. Não te vai servir de nada.",t_nim:"Os fósforos do fantasma",nimIntro:"Uma caixa de fósforos na mesa. Uma voz sussurra: «À vez, tira 1, 2 ou 3 fósforos. Quem tirar o último perde.» Começas tu.",take:"Tirar",ghostTook:"O fantasma tira {n}.",nimLose:"Tiraste o último… O fantasma ri-se. Outra vez.",h_nim:["Tenta deixar ao fantasma um múltiplo de 4, mais 1 (5, 9, 13…).","Se o fantasma tirar x fósforos, tira 4 − x."],u_nim:"Venceste o fantasma aos fósforos. Parabéns… mas não te vai servir rigorosamente de nada.",t_sudo:"O baú aos pés da cama",sudoIntro:"A tampa do baú é um quadrado de algarismos. Cada linha, cada coluna e cada bloco têm de ter cada algarismo uma só vez. Toca numa casa para mudar o algarismo.",h_sudo:["Procura uma linha ou coluna onde só falte um algarismo.","Em cada bloco, vê que algarismos faltam e onde podem ficar."],u_sudo:"Parabéns, o baú abre-se… Está vazio. Não te vai servir de nada.",ridHead:"Pela ordem do que eu amava:",ridNote:"(«tocar» = estar mesmo ao lado na ordem)",rid:["A música vem antes da chave e antes da luz.","O azulejo não é o primeiro nem o último.","A chave toca no azulejo.","A luz nunca toca no azulejo."],h_door:["Precisas da chave mestra (adega) e das quatro regras encontradas na caixa do retrato (salão).","Começa pela regra da música: só cabe num lugar. Depois experimenta o azulejo em 2.º e depois em 3.º.","Números romanos: I = 1, II = 2, IV = 4, VII = 7, IX = 9."],k_pipe:"Um cachimbo. «J. Holt, qto. 308». O James consertava tudo no hotel, até o que não estava avariado. Dizia que voltaria sempre.",k_watch:"Um relógio de bolso parado às 3h12. «P. Weber, qto. 601». Para o Paul, o tempo parou aqui, numa noite de novembro."});
+const KEEP={easy:["glove","score","fan","pipe","watch"],normal:["glove","score","fan","pipe","watch"],hard:["glove","score","fan","pipe","watch"]};
+const OWNER={glove:"Clara",score:"Henri",fan:"Lúcia",pipe:"James",watch:"Paul"},EGG=["pipe","glove","watch","score","fan"];
+const allK=()=>kFound()===5;
 const KDRAW={glove:'<path d="M3 15l4-9h3l1 5 3-6h2l-1 7 4-3 2 2-6 7H6z" fill="#efe9dc" stroke="#b8a888"/>',score:'<rect x="4" y="3" width="16" height="18" fill="#efe6d2" stroke="#8a7b5e"/><path d="M7 8h10M7 11h10M7 14h10" stroke="#8a7b5e"/><circle cx="10" cy="14" r="1.6" fill="#2a2418"/><path d="M11.5 14V9" stroke="#2a2418"/>',fan:'<path d="M2 18a10 10 0 0 1 20 0z" fill="#3f6fb5" stroke="#dfe6f2"/><path d="M12 18L5 11M12 18V8M12 18l7-7" stroke="#dfe6f2"/>',pipe:'<path d="M3 10h12v3H8c0 4-5 5-5 0z" fill="#5a3a24"/><path d="M15 11h6" stroke="#2b1b11" stroke-width="2"/>',watch:'<circle cx="12" cy="14" r="7" fill="#d2ad5f" stroke="#8c7440"/><circle cx="12" cy="14" r="5" fill="#f4ecd8"/><path d="M12 14l2-3M12 14V10" stroke="#2a2418"/><path d="M12 7V3" stroke="#d2ad5f" stroke-width="2"/>'};
 const keeps=()=>KEEP[S.lvl];
 const kFound=()=>keeps().filter(k=>S.k&&S.k[k]).length;
@@ -276,13 +301,14 @@ function bag(){
   if(f.key312)items.push(["key","i_key"]);
   if(f.ckey)items.push(["key","i_ckey"]);
   if(f.mkey)items.push(["key","i_mkey"]);
-  const notes=[["safe","key"],["power","bulb"],["music","note"],["tiles","tile"]].filter(([k])=>f[k]).map(([,s])=>"<p>"+frag(s)+"</p>").join("")+(f.portrait?'<p class="rd"><b>'+t("backPortrait")+" :</b> "+t("riddle")+"</p>"+(E()?'<p class="ics">'+ic("note")+ic("tile")+ic("key")+ic("bulb")+"</p>":""):"");
+  const notes=[["safe","key"],["power","bulb"],["music","note"],["tiles","tile"]].filter(([k])=>f[k]).map(([,s])=>"<p>"+frag(s)+"</p>").join("")+(f.portrait?'<div class="rd"><b>'+t("backPortrait")+"</b>"+ridHtml()+"</div>":"");
   return '<div class="bag"><div class="inv"><h3>'+t("inv")+'</h3><div class="chips">'+(items.map(([i,k])=>'<span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true">'+IP[i]+"</svg>"+t(k)+"</span>").join("")||'<span class="e">'+t("empty")+"</span>")
   +'</div><p class="small" style="text-align:left;margin-top:10px">'+t("keepCount")+" : <b>"+kFound()+" / "+keeps().length+'</b></p><button class="btn wide" data-act="journal">'+t("journal")+'</button></div><div class="nb"><h3>'+t("nb")+"</h3>"+(notes||'<p class="e">'+t("empty")+"</p>")+"</div></div>";
 }
 function letter(...ps){return '<div class="letter">'+ps.map(p=>"<p>"+p+"</p>").join("")+'<p class="sig">— A.</p></div>'}
 function plaque(){return '<div class="plaque"><small>'+t("plaque")+"</small><p>"+t("rusty")+"</p></div>"}
-function riddleBox(){return '<div class="plaque"><p>'+t("riddle")+"</p>"+(E()?'<div class="ics">'+ic("note")+ic("tile")+ic("key")+ic("bulb")+"</div>":"")+"</div>"}
+function ridHtml(){const I=["note","tile","key","bulb"],L4=[[0,2,3],[1],[2,1],[3,1]];return "<p><b>"+t("ridHead")+"</b></p>"+t("rid").map((r,i)=>"<p>"+(E()?L4[i].map(k=>ic(I[k])).join("")+" ":"")+r+"</p>").join("")+'<p style="font-size:14px;opacity:.8">'+t("ridNote")+"</p>"}
+function riddleBox(){return '<div class="plaque" style="text-align:left">'+ridHtml()+"</div>"}
 function keypad(n){return '<div class="pad"><div class="disp" id="disp">'+slots(n)+'</div><div class="keys">'+[1,2,3,4,5,6,7,8,9,"del",0,"ok"].map(k=>'<button data-act="key" data-v="'+k+'"'+(k==="ok"?' class="okk"':"")+(k==="del"?' aria-label="⌫"':"")+">"+(k==="del"?"⌫":k==="ok"?"OK":k)+"</button>").join("")+"</div></div>"}
 function slots(n){let s="";for(let i=0;i<n;i++)s+="<span>"+(entry[i]||"")+"</span>";return s}
 const target=()=>sheet==="safe"?CODE[S.lvl]:sheet==="kdoor"?S.tg:sheet==="scale"?String(scaleAns()):DOOR;
@@ -311,17 +337,19 @@ function sLobby(){
   `<rect width="400" height="215" fill="url(#wp)"/><rect y="182" width="400" height="33" fill="#2b1b11"/><rect y="180" width="400" height="3" fill="#8c7440"/>
   <rect y="215" width="400" height="85" fill="url(#chk)"/><rect y="215" width="400" height="85" fill="url(#shd)"/><rect y="215" width="400" height="85" fill="#000" opacity=".35"/>
   <polygon points="175,0 225,0 300,300 100,300" fill="url(#beam)"/>`
+  +hs("c_glove","?",`<rect x="76" y="190" width="16" height="26" rx="3" fill="#6b4630" stroke="#8c7440"/><path d="M80 190l-3-22M87 190l4-24" stroke="#111" stroke-width="2"/><path d="M71 170q6-7 12 0M85 168q6-7 12 0" stroke="#3a5a8a" stroke-width="3" fill="none"/>`,[70,160,30,58])
+  +hs("hanoi",t("t_hanoi"),`<path d="M104 172v38h38" stroke="#d2ad5f" stroke-width="2.5" fill="none"/><circle cx="110" cy="214" r="3" fill="#d2ad5f"/><circle cx="136" cy="214" r="3" fill="#d2ad5f"/><rect x="108" y="196" width="32" height="13" rx="2" fill="#7a3d2a"/><rect x="111" y="185" width="26" height="11" rx="2" fill="#3a5a8a"/><rect x="114" y="176" width="20" height="9" rx="2" fill="#a88a4a"/>`,[100,166,46,54])
   +hs("service",t("toFuse"),`<rect x="16" y="92" width="56" height="123" fill="#3a2618" stroke="#8c7440" stroke-width="2"/><rect x="24" y="102" width="40" height="44" fill="none" stroke="#5a3d28" stroke-width="2"/><rect x="24" y="154" width="40" height="50" fill="none" stroke="#5a3d28" stroke-width="2"/><circle cx="64" cy="158" r="2.6" fill="#d2ad5f"/>`,[10,86,70,132])+lbl(44,82,t("toFuse"))
   +hs("portrait","portrait",`<rect x="88" y="30" width="58" height="74" fill="#8c7440"/><rect x="93" y="35" width="48" height="64" fill="#241a16"/><path d="M117 49c-11 0-13 9-11 17h22c2-8 0-17-11-17z" fill="#3a2a20"/><circle cx="117" cy="61" r="8.5" fill="#c9b79a"/><path d="M99 99c2-15 10-21 18-21s16 6 18 21z" fill="#4a7cc4"/>`,[84,26,66,82])+dot(117,30,false)
-  +hs("clock","clock",`<circle cx="205" cy="52" r="17" fill="#efe6d2" stroke="#8c7440" stroke-width="3"/><path d="M205 52L213 52.8M205 52L217.4 48" stroke="#2a2418" stroke-width="2" stroke-linecap="round"/>`,[184,31,42,42])
+  +hs("clock","clock",`<circle cx="205" cy="52" r="17" fill="#efe6d2" stroke="#8c7440" stroke-width="3"/><path d="M205 52L213 52.8" stroke="#2a2418" stroke-width="2" stroke-linecap="round"/><path class="${allK()?"tick":""}" d="M205 52L217.4 48" stroke="#2a2418" stroke-width="2" stroke-linecap="round"/>`,[184,31,42,42])
   +`<rect x="156" y="88" width="60" height="54" rx="3" fill="#4a3020" stroke="#8c7440"/>`
   +[0,1,2].map(r=>[0,1,2,3].map(c=>{const x=167+c*13,y=99+r*15,k=(r*4+c)%3!==1;return `<circle cx="${x}" cy="${y}" r="1.7" fill="#d2ad5f"/>`+(k?`<path d="M${x} ${y}v7" stroke="#c9b48a" stroke-width="1.5"/><circle cx="${x}" cy="${y+9}" r="2" fill="none" stroke="#c9b48a" stroke-width="1.3"/>`:"")}).join("")).join("")
+  +hs("d_keyrack","?","",[154,86,64,58])
   +hs("safe","safe",`<rect x="228" y="98" width="46" height="46" rx="3" fill="#59625f" stroke="#2a302e" stroke-width="2"/>`+(f.safe?`<rect x="232" y="102" width="38" height="38" fill="#101615"/><path d="M232 102l-15 5v32l15 5z" fill="#6b7572"/>`:`<circle cx="251" cy="121" r="10" fill="#3b4341" stroke="#9aa39f" stroke-width="1.5"/><path d="M251 121v-8" stroke="#d2ad5f" stroke-width="2"/>`),[220,92,60,46])+dot(251,121,!f.safe)
   +`<rect x="146" y="166" width="144" height="52" fill="#4a3020"/><rect x="154" y="174" width="38" height="38" fill="none" stroke="#2b1b11" stroke-width="2"/><rect x="199" y="174" width="38" height="38" fill="none" stroke="#2b1b11" stroke-width="2"/><rect x="244" y="174" width="38" height="38" fill="none" stroke="#2b1b11" stroke-width="2"/><rect x="140" y="158" width="156" height="10" rx="2" fill="#8c7440"/><path d="M270 158a7 7 0 0 1 14 0z" fill="#d2ad5f"/>`
   +hs("tel",t("t_tel"),`<rect x="228" y="146" width="30" height="12" rx="2" fill="#3b4341" stroke="#9aa39f"/><path d="M234 146l14-7" stroke="#d2ad5f" stroke-width="2.5" stroke-linecap="round"/><circle cx="252" cy="152" r="2.5" fill="${f.power?"#f2a43a":"#555"}"/>`,[222,138,44,22])+dot(243,140,f.power&&!f.kitchen)
   +hs("register","register",`<path d="M172 157l24-7 24 7-24 4z" fill="#efe6d2" stroke="#8a7b5e"/><path d="M196 150v11" stroke="#8a7b5e"/>`,[164,136,64,26])+dot(196,148,!f.safe)
   +hs("front",t("exitDoor"),`<path d="M300 215V100a27 27 0 0 1 54 0V215Z" fill="#2b1b11" stroke="#d2ad5f" stroke-width="2"/><path d="M327 73V215" stroke="#120b07" stroke-width="2"/><rect x="314" y="116" width="26" height="14" fill="#d2ad5f"/><circle cx="321" cy="162" r="2.6" fill="#d2ad5f"/><circle cx="333" cy="162" r="2.6" fill="#d2ad5f"/>`,[294,64,66,154])+lbl(327,62,t("exitDoor"))+dot(327,123,f.mkey&&f.portrait)
-  +kspot("glove",106,248,20)
   +hs("stairs",t("toSalon"),`<path d="M358 300v-12h8v-12h8v-12h8v-12h8v-12h8v-12h2v72z" fill="#3a2618" stroke="#8c7440"/><path d="M352 258l48-66" stroke="#d2ad5f" stroke-width="3"/><path d="M360 247v40M376 225v40M392 203v40" stroke="#8c7440" stroke-width="2"/>`,[346,180,54,120])+lbl(396,176,t("toSalon"),"end"),t("s_lobby"));
 }
 function sFuse(){
@@ -332,7 +360,7 @@ function sFuse(){
   +`<path d="M200 27V60" stroke="#111" stroke-width="2"/><circle cx="200" cy="69" r="9" fill="${p?"#fff3c4":"#3a403e"}"${p?' filter="url(#gl)"':""}/>`
   +hs("box",t("t_fuse"),`<rect x="140" y="82" width="120" height="140" rx="4" fill="#6b7572" stroke="#2a302e" stroke-width="3"/><rect x="148" y="90" width="104" height="124" fill="#59625f"/><path d="M200 108l15 26h-30z" fill="#e3c13a" stroke="#2a2a1a"/><path d="M200 117v9M200 129v1" stroke="#2a2a1a" stroke-width="2.5"/><circle cx="238" cy="200" r="5" fill="${p?"#7fbf8e":"#c9483f"}"/>`,[134,76,132,152])+dot(250,90,!p)
   +hs("toolbox",t("t_toolbox"),`<rect x="52" y="222" width="76" height="34" rx="3" fill="#a33a32" stroke="#5a1c17" stroke-width="2"/>`+(f.crank?`<path d="M52 222l8-14h60l8 14z" fill="#7a2a24"/>`:`<rect x="50" y="216" width="80" height="8" rx="2" fill="#c24a40"/><path d="M78 216v-8h24v8" fill="none" stroke="#2a302e" stroke-width="3"/>`),[44,198,92,64])+dot(90,214,!f.crank)
-  +kspot("pipe",150,254,20)
+  +hs("c_pipe","?",`<rect x="66" y="120" width="32" height="20" rx="2" fill="#3a4542" stroke="#59625f"/><path d="M70 125h24M70 130h24M70 135h24" stroke="#1a201e" stroke-width="2"/>`,[62,114,42,32])
   +hs("toLobby",t("toLobby"),`<rect x="8" y="100" width="46" height="150" fill="#171d1b" stroke="#4a5552" stroke-width="2"/><circle cx="46" cy="178" r="2.5" fill="#8c7440"/>`,[4,96,54,158])+lbl(8,92,t("toLobby"),"start")
   +hs("kdoor",t("toKitchen"),`<rect x="290" y="98" width="58" height="152" fill="#3a2618" stroke="#8c7440" stroke-width="2"/><rect x="298" y="108" width="42" height="56" fill="none" stroke="#5a3d28" stroke-width="2"/>`+(f.kitchen?`<path d="M290 98l-12 8v136l12 8z" fill="#120b07"/>`:`<rect x="334" y="170" width="12" height="14" rx="2" fill="#9aa39f"/><path d="M336 170v-5a4 4 0 0 1 8 0v5" fill="none" stroke="#9aa39f" stroke-width="2"/>`),[284,92,70,162])+lbl(319,88,t("toKitchen"))+dot(319,130,f.power&&!f.kitchen)
   +(p?`<g transform="rotate(-4 320 60)">${icAt("bulb",278,42,26,"#c9483f")}<text x="306" y="64" font-family="Caveat,cursive" font-size="26" font-weight="700" fill="#c9483f">= ${E()?"7":"VII"}</text></g>`:""),t("s_fuse"));
@@ -350,9 +378,9 @@ function sSalon(){
   <path d="M226 150h104c12 0 18 10 12 22l-10 18H226z" fill="#0b0b0b" stroke="#3a3a3a"/><rect x="226" y="176" width="70" height="9" fill="#efe6d2"/>`+[0,1,2,3,4,5].map(i=>`<rect x="${231+i*11}" y="176" width="5" height="5" fill="#111"/>`).join("")+`<path d="M232 190v50M320 190v46M300 190v50" stroke="#0b0b0b" stroke-width="5"/>
   <rect x="160" y="204" width="60" height="6" fill="#4a3020"/><path d="M168 210v34M212 210v34" stroke="#4a3020" stroke-width="4"/>`
   +H("paint",t("t_slide"),`<g transform="translate(-52 0)"><rect x="236" y="46" width="90" height="84" fill="#8c7440"/><rect x="243" y="53" width="76" height="70" fill="#22324e"/>`+(true?`<path d="M281 64c-14 0-16 12-13 22h26c3-10 1-22-13-22z" fill="#2a1a12"/><circle cx="281" cy="80" r="10" fill="#e0c7a6"/><path d="M259 123c3-18 13-26 22-26s19 8 22 26z" fill="#4a7cc4"/>`:`<path d="M243 76h76M243 99h76M268 53v70M294 53v70" stroke="#8c7440" stroke-width="2"/><circle cx="258" cy="64" r="6" fill="#e0c7a6"/><path d="M296 110h20v13h-20z" fill="#4a7cc4"/><path d="M270 82c6-4 14-4 20 0" stroke="#2a1a12" stroke-width="5"/>`)+"</g>",[178,40,102,96])+(dark?"":dot(229,88,!f.portrait))
+  +(dark?"":hs("c_score","?","",[226,148,120,44])+hs("d_chair","?","",[30,164,86,72]))
   +H("music",t("t_music"),`<rect x="172" y="186" width="36" height="18" rx="2" fill="#6b4630" stroke="#d2ad5f"/><rect x="170" y="180" width="40" height="7" rx="2" fill="#7a5238" stroke="#d2ad5f"/>`+(f.crank&&!f.music?"":`<circle cx="208" cy="195" r="1.8" fill="#d2ad5f"/>`),[156,166,68,50])+(dark?"":dot(190,192,!f.music))
   +H("toRoom",t("toRoom"),`<rect x="350" y="70" width="44" height="145" fill="#2b1b11" stroke="#8c7440" stroke-width="2"/><text x="372" y="96" text-anchor="middle" font-size="12" fill="#d2ad5f" font-family="Limelight,Georgia,serif">312</text><circle cx="384" cy="150" r="2.5" fill="#d2ad5f"/>`,[344,64,56,156])
-  +(dark?"":kspot("score",296,124,20))
   +(dark?`<rect width="400" height="300" fill="#030605" opacity=".93"/>`+lbl(200,150,t("tooDark")):lbl(396,62,t("toRoom"),"end")+dot(372,140,f.music&&!f.tiles))
   +hs("toLobby",t("toLobby"),"",[0,250,130,50])+lbl(10,288,t("toLobby"),"start"),t("s_salon"));
 }
@@ -365,7 +393,8 @@ function sRoom(){
   <path d="M22 200v-64a74 30 0 0 1 148 0v64z" fill="#4a3020" stroke="#8c7440" stroke-width="2"/><rect x="14" y="184" width="164" height="48" rx="6" fill="#d8d0bf"/><rect x="14" y="200" width="164" height="38" rx="4" fill="#3a5a8a"/><rect x="26" y="174" width="52" height="16" rx="7" fill="#efe9dc"/><rect x="94" y="174" width="52" height="16" rx="7" fill="#efe9dc"/><path d="M20 238v12M172 238v12" stroke="#2b1b11" stroke-width="5"/>
   <rect x="252" y="178" width="128" height="10" fill="#6b4630"/><rect x="258" y="188" width="116" height="44" fill="#4a3020"/><path d="M262 232v16M370 232v16" stroke="#2b1b11" stroke-width="5"/><path d="M290 178v-22M340 178v-22" stroke="#8c7440" stroke-width="3"/>`
   +hs("mirror","mirror",`<ellipse cx="315" cy="112" rx="34" ry="44" fill="#8c7440"/><ellipse cx="315" cy="112" rx="28" ry="38" fill="url(#fog)"/><text x="315" y="117" text-anchor="middle" font-family="Caveat,cursive" font-size="15" fill="#5d7176" opacity=".8">saudade</text>`,[278,66,74,92])
-  +kspot("fan",108,184,22)
+  +hs("c_fan","?","",[24,170,126,22])+hs("d_window","?","",[176,36,58,96])
+  +hs("sudo",t("t_sudo"),`<rect x="188" y="240" width="58" height="24" rx="3" fill="#6b4630" stroke="#d2ad5f"/><rect x="188" y="235" width="58" height="8" rx="3" fill="#7a5238" stroke="#d2ad5f"/><rect x="213" y="244" width="8" height="8" fill="#d2ad5f"/>`,[182,228,70,40])
   +hs("jewel",t("t_tiles"),`<rect x="274" y="164" width="44" height="14" rx="2" fill="#2e1d12" stroke="#d2ad5f"/><rect x="276" y="157" width="40" height="9" rx="2" fill="url(#az)" stroke="#d2ad5f"/>`,[264,146,64,40])+dot(296,166,!f.tiles)
   +hs("toSalon",t("toSalonBack"),"",[0,250,130,50])+lbl(10,288,t("toSalonBack"),"start"),t("s_room"));
 }
@@ -377,6 +406,8 @@ function sKitchen(){
   <path d="M130 30h140" stroke="#5a6461" stroke-width="3"/>`+[150,185,220,255].map((x,i)=>`<path d="M${x} 30v${10+i*3}" stroke="#5a6461" stroke-width="2"/><circle cx="${x}" cy="${52+i*3}" r="${10+i%2*3}" fill="#8a5a3a" stroke="#5a3a24" stroke-width="2"/>`).join("")
   +`<rect x="292" y="150" width="90" height="90" fill="#2a2d2c" stroke="#111" stroke-width="2"/><rect x="300" y="186" width="74" height="40" fill="#1a1c1b" stroke="#444"/><ellipse cx="315" cy="150" rx="12" ry="3" fill="#111"/><ellipse cx="355" cy="150" rx="12" ry="3" fill="#111"/><rect x="330" y="20" width="16" height="130" fill="#3a3d3c"/>
   <rect x="112" y="200" width="160" height="9" fill="#6b4630"/><path d="M122 209v40M262 209v40" stroke="#4a3020" stroke-width="5"/>`
+  +hs("d_stove","?","",[292,150,90,88])
+  +hs("nim",t("t_nim"),`<rect x="120" y="191" width="20" height="9" rx="1" fill="#c9483f" stroke="#2a2418"/><rect x="123" y="193" width="14" height="5" fill="#efe6d2"/>`,[108,180,36,26])
   +hs("scale",t("t_scale"),`<path d="M180 200l6-14h20l6 14z" fill="#b08a40"/><path d="M196 186v-34M166 152h60" stroke="#d2ad5f" stroke-width="3"/><path d="M166 152l-10 22h20zM226 152l-10 22h20z" fill="none" stroke="#d2ad5f" stroke-width="1.5"/><path d="M154 174h24a12 5 0 0 1-24 0zM214 174h24a12 5 0 0 1-24 0z" fill="#d2ad5f"/>${icAt("sard",152,160,16,"")}${icAt("nata",222,160,16,"")}<rect x="236" y="188" width="26" height="12" rx="2" fill="#7a3d2a" stroke="#d2ad5f"/>`,[144,136,124,70])+dot(196,150,!f.scale)
   +hs("trap",t("cellar"),`<path d="M40 286l14-34h74l-14 34z" fill="#5a3d28" stroke="#2b1b11" stroke-width="2"/><path d="M60 270h56" stroke="#2b1b11" stroke-width="2"/><circle cx="88" cy="276" r="5" fill="none" stroke="#9aa39f" stroke-width="2"/>`,[34,240,100,56])+lbl(84,246,t("cellar"))+dot(84,268,f.scale&&!f.cab)
   +hs("toFuse",t("toService"),"",[300,250,100,50])+lbl(392,288,t("toService"),"end"),t("s_kitchen"));
@@ -389,7 +420,7 @@ function sCellar(){
   +[[30,200],[70,215],[30,240]].map(([x,y])=>`<ellipse cx="${x+30}" cy="${y}" rx="34" ry="24" fill="#5a3a24" stroke="#2b1b11" stroke-width="2"/><ellipse cx="${x+30}" cy="${y}" rx="14" ry="22" fill="#4a3020"/><path d="M${x+14} ${y-22}v44M${x+46} ${y-22}v44" stroke="#2a2a2a" stroke-width="3"/>`).join("")
   +`<rect x="104" y="152" width="6" height="14" fill="#efe6d2"/><path d="M107 152q-3-6 0-10q3 4 0 10" fill="#ffcf6a" class="flick"/>`
   +`<rect x="226" y="64" width="160" height="186" fill="#2a1d14" stroke="#4a3020" stroke-width="4"/>`+[0,1,2,3,4,5,6].map(r=>[0,1,2,3,4,5,6].map(c=>(r>1&&r<5&&c>1&&c<5)?"":`<circle cx="${240+c*22}" cy="${80+r*24}" r="8" fill="${(r+c)%3?"#1d3a24":"#4a1a20"}" stroke="#0b0b0b" stroke-width="2"/>`).join("")).join("")
-  +kspot("watch",48,158,18)
+  +hs("c_watch","?","",[20,174,110,92])
   +hs("cab",t("t_cab"),`<rect x="272" y="122" width="68" height="72" fill="#3a2618" stroke="#8c7440" stroke-width="2"/><path d="M306 122v72" stroke="#1a100a" stroke-width="2"/><rect x="298" y="150" width="16" height="18" rx="2" fill="#9aa39f"/><path d="M301 150v-5a5 5 0 0 1 10 0v5" fill="none" stroke="#9aa39f" stroke-width="2"/>`,[266,116,80,84])+dot(306,158,!f.cab)
   +hs("toKitchen",t("toKitchenUp"),`<path d="M150 30v222M184 30v222" stroke="#6b4630" stroke-width="5"/>`+[0,1,2,3,4,5,6,7].map(i=>`<path d="M150 ${48+i*27}h34" stroke="#6b4630" stroke-width="4"/>`).join(""),[140,20,54,236])+lbl(167,18+12,t("toKitchenUp")),t("s_cellar"));
 }
@@ -423,7 +454,7 @@ function viewScene(){
   +'<div class="scene">'+SCENES[S.scene]()+'</div><p class="tap">'+t("tap")+"</p>"+bag()+"</section>";
 }
 function viewWin(){
-  return '<section class="win"><div class="pic">'+facade(true,kFound()===keeps().length)+"</div><h1>"+t("win")+'</h1>'+'<p class="lede" style="color:var(--brass);font-weight:600">'+TEASE[S.lang].win+"</p>"+'<p class="lede">'+t("winText").replace("{t}",fmt(elapsed())).replace("{h}",S.used)+"</p>"+(kFound()===keeps().length?letter(t("endAll")):letter(t("epilogue"))+'<p class="small">'+t("endSome").replace("{k}",kFound()).replace("{n}",keeps().length)+"</p>").replace('<p class="sig">— A.</p>',"")+"<p>"+t(S.lvl)+'</p><button class="btn pri wide" data-act="again">'+t("again")+"</button></section>";
+  return '<section class="win"><div class="pic">'+facade(true,kFound()===keeps().length)+"</div><h1>"+t("win")+'</h1>'+'<p class="lede" style="color:var(--brass);font-weight:600">'+TEASE[S.lang].win+"</p>"+'<p class="lede">'+t("winText").replace("{t}",fmt(elapsed())).replace("{h}",S.used)+"</p>"+(S.f.egg?'<p class="lede" style="color:var(--brass)">✦ '+t("secretEnd")+" ✦</p>"+letter(t("endAll"),t("endEgg")):kFound()===keeps().length?letter(t("endAll")):letter(t("epilogue"))+'<p class="small">'+t("endSome").replace("{k}",kFound()).replace("{n}",keeps().length)+"</p>").replace('<p class="sig">— A.</p>',"")+"<p>"+t(S.lvl)+" · "+t("uCount")+" : "+["hanoi","nim","sudo"].filter(k=>S.f["u_"+k]).length+' / 3</p><button class="btn pri wide" data-act="again">'+t("again")+"</button></section>";
 }
 
 /* ---------- sheets ---------- */
@@ -449,12 +480,31 @@ function sheetBody(id){
     return '<p class="lede">'+t("fuseIntro")+'</p><div class="panel" style="--n:'+n+'">'+S.li.cur.map((v,i)=>'<button class="bulb'+(v?" on":"")+'" data-act="bulb" data-v="'+i+'" aria-label="'+(i+1)+'" aria-pressed="'+!!v+'"></button>').join("")
     +'</div><div class="row"><span>'+t("moves")+": <b>"+S.li.moves+'</b></span><button class="btn" data-act="reset">'+t("reset")+"</button></div>"+hints("fuse");
   }
-  if(id==="keep")return '<div class="keep">'+icAt2(keepCur,0,0,40).replace(/x="0" y="0" /,"")+"<p style=\"margin:0\">"+t("k_"+keepCur)+'</p></div><p class="small">'+t("keepCount")+" : <b>"+kFound()+" / "+keeps().length+"</b></p>";
+  if(id==="keep")return '<div class="keep">'+icAt2(keepCur,0,0,40).replace(/x="0" y="0" /,"")+"<p style=\"margin:0\">"+t("k_"+keepCur)+'</p></div><p class="small">'+t("keepCount")+" : <b>"+kFound()+" / "+keeps().length+"</b></p>"+(allK()?'<p class="msg">'+t("allKeeps")+"</p>":"");
   if(id==="journal"){
     const Ls=[["l1",f.l1,["l1","l1b"]],["l2",f.crank,["l2"]],["l3",f.music,["l3"]],["l4",f.tiles,["l4"]],["l5",f.scale,["l5"]],["l6",f.cab,["l6"]]].filter(x=>x[1]);
     const Ks=keeps().filter(k=>S.k[k]);
     return '<div class="jl"><h3>'+t("jLetters")+" ("+Ls.length+" / 6)</h3>"+(Ls.map(([,,ps])=>letter(...ps.map(t))).join("")||'<p class="e">'+t("empty")+"</p>")
       +'</div><div class="jl"><h3>'+t("jKeeps")+" ("+Ks.length+" / "+keeps().length+")</h3>"+(Ks.map(k=>'<div class="keep">'+icAt2(k,0,0,40).replace(/x="0" y="0" /,"")+"<p style=\"margin:0\">"+t("k_"+k)+"</p></div>").join("")||'<p class="e">'+t("empty")+"</p>")+"</div>";
+  }
+  if(["hanoi","nim","sudo"].includes(id)&&f["u_"+id])return '<div class="paper"><p>'+t("u_"+id)+"</p></div>";
+  if(id==="hanoi"){
+    const {n,p,m}=S.ha,C=["#7a3d2a","#3a5a8a","#a88a4a","#4f7a5a","#8a4a6a"];
+    return '<p class="lede">'+t("hanoiIntro")+'</p><div class="pegs">'+p.map((st,i)=>'<button class="peg'+(hanSel===i?" sel":"")+'" data-act="peg" data-v="'+i+'" aria-label="'+(i+1)+'">'+st.map(d=>'<span class="sc" style="width:'+(30+65*d/n)+"%;background:"+C[(d-1)%5]+'"></span>').join("")+"</button>").join("")
+      +'</div><p class="small">'+t("hanoiTap")+'</p><div class="row" style="margin-top:8px"><span>'+t("moves")+": <b>"+m+"</b> · "+t("best")+": "+(2**n-1)+'</span><button class="btn" data-act="hreset">'+t("reset")+"</button></div>"+hints("hanoi");
+  }
+  if(id==="nim"){
+    const {left}=S.nm;
+    return '<p class="lede">'+t("nimIntro")+'</p><div class="mat">'+"<i></i>".repeat(left)+'</div><p class="small"><b style="font-size:20px;color:var(--ink)">'+left+'</b></p><div class="row" style="justify-content:center">'+[1,2,3].map(k=>'<button class="btn pri" data-act="take" data-v="'+k+'"'+(k>left?" disabled":"")+">"+t("take")+" "+k+"</button>").join("")+"</div>"+hints("nim");
+  }
+  if(id==="sudo"){
+    const {n,g,v}=S.su,bc=n===4?2:3;
+    return '<p class="lede">'+t("sudoIntro")+'</p><div class="su" style="--n:'+n+'">'+v.map((x,i)=>{const r=Math.floor(i/n),c=i%n,cl=(g[i]?"gv":"")+((c%bc===bc-1&&c<n-1)?" br":"")+((r%2===1&&r<n-1)?" bb":"");return '<button class="'+cl+'" data-act="cell" data-v="'+i+'"'+(g[i]?" disabled":"")+">"+(x||"")+"</button>"}).join("")+"</div>"+hints("sudo");
+  }
+  if(id==="egg"){
+    if(f.egg)return letter(t("eggWin"));
+    const sel=S.eg||[];
+    return '<p class="lede">'+t("eggIntro")+'</p><div class="slots">'+[0,1,2,3,4].map(i=>'<span class="slot">'+(sel[i]?'<svg viewBox="0 0 24 24">'+KDRAW[sel[i]]+"</svg>":i+1)+"</span>").join("")+'</div><div class="eggk">'+keeps().filter(k=>!sel.includes(k)).map(k=>'<button data-act="egg" data-v="'+k+'"><svg viewBox="0 0 24 24">'+KDRAW[k]+"</svg>"+(E()?OWNER[k]:"")+"</button>").join("")+"</div>"+(sel.length?'<div class="row" style="justify-content:center"><button class="btn" data-act="ereset">'+t("reset")+"</button></div>":"")+hints("egg");
   }
   if(id==="toolbox")return reward(t("toolbox"),null,["crank","i_crank"],letter(t("l2")));
   if(id==="music"){
@@ -497,7 +547,7 @@ function sheetBody(id){
   }
   return "";
 }
-const TITLE={keep:"t_keep",journal:"t_journal",safe:"t_safe",fuse:"t_fuse",toolbox:"t_toolbox",music:"t_music",tiles:"t_tiles",door:"t_door",tel:"t_tel",kdoor:"t_kdoor",scale:"t_scale",cab:"t_cab",slide:"t_slide"};
+const TITLE={hanoi:"t_hanoi",nim:"t_nim",sudo:"t_sudo",egg:"t_egg",keep:"t_keep",journal:"t_journal",safe:"t_safe",fuse:"t_fuse",toolbox:"t_toolbox",music:"t_music",tiles:"t_tiles",door:"t_door",tel:"t_tel",kdoor:"t_kdoor",scale:"t_scale",cab:"t_cab",slide:"t_slide"};
 function renderSheet(){
   const w=$("#sheet");
   if(!sheet){w.classList.remove("open");document.body.style.overflow="";return}
@@ -511,6 +561,10 @@ function openSheet(id){
   if(id==="music"&&S.f.crank&&(!S.sm||typeof S.sm[0]==="number"))genSim();
   if(id==="tiles"&&!S.tl)genTiles();
   if(id==="safe")S.f.l1=1;
+  if(id==="hanoi"&&!S.ha){const n={easy:3,normal:4,hard:5}[S.lvl];S.ha={n,p:[[...Array(n)].map((_,i)=>n-i),[],[]],m:0}}
+  if(id==="nim"&&!S.nm){const n={easy:11,normal:15,hard:22}[S.lvl];S.nm={n,left:n}}
+  if(id==="sudo"&&!S.su)genSudo();
+  hanSel=-1;
   if((id==="tel"||id==="kdoor")&&!S.tg)S.tg=Array.from({length:CFG[S.lvl].tg},()=>1+rnd(9)).join("");
   if(id==="scale"&&!S.sc)genScale();
   if(id==="cab"&&!S.mm)genMM();
@@ -619,6 +673,39 @@ function flipCard(i){
   memShow=[j,i];memLock=true;save();renderSheet();
   setTimeout(()=>{memShow=[];memLock=false;if(sheet==="slide")renderSheet()},900);
 }
+let hanSel=-1;
+function genSudo(){
+  const n=S.lvl==="hard"?6:4,bc=n===4?2:3,map=shuffle([...Array(n)].map((_,i)=>i+1));
+  const base=[];for(let r=0;r<n;r++)for(let c=0;c<n;c++)base.push(map[(r*bc+Math.floor(r/2)+c)%n]);
+  const keep={easy:9,normal:6,hard:14}[S.lvl],idx=shuffle([...base.keys()]).slice(0,keep),g=base.map((x,i)=>idx.includes(i)?x:0);
+  S.su={n,g,v:g.slice()};
+}
+function sudoOk(){const {n,v}=S.su,bc=n===4?2:3;if(v.some(x=>!x))return false;
+  for(let i=0;i<n;i++){const R=new Set(),C=new Set();for(let j=0;j<n;j++){R.add(v[i*n+j]);C.add(v[j*n+i])}if(R.size<n||C.size<n)return false}
+  for(let r=0;r<n;r+=2)for(let c=0;c<n;c+=bc){const B=new Set();for(let i=0;i<2;i++)for(let j=0;j<bc;j++)B.add(v[(r+i)*n+c+j]);if(B.size<n)return false}
+  return true}
+function peg(i){
+  const P=S.ha.p;
+  if(hanSel<0){if(P[i].length){hanSel=i;tone(500,.05,"square")}renderSheet();return}
+  if(hanSel===i){hanSel=-1;renderSheet();return}
+  const d=P[hanSel][P[hanSel].length-1],top=P[i][P[i].length-1];
+  if(top&&top<d){buzz();msg(t("hanoiBad"));hanSel=-1;setTimeout(renderSheet,700);return}
+  P[i].push(P[hanSel].pop());S.ha.m++;hanSel=-1;tone(420,.06,"square");
+  if(P[2].length===S.ha.n){solve("hanoi");return}
+  save();renderSheet();
+}
+function take(k){
+  const N=S.nm;if(k>N.left)return;N.left-=k;tone(700,.05,"square");
+  if(N.left===0){buzz();tease("bad");N.left=N.n;save();renderSheet();msg(t("nimLose"));return}
+  let g=(N.left-1)%4;if(!g)g=1;g=Math.min(g,N.left);N.left-=g;
+  if(N.left===0){solve("nim");return}
+  save();renderSheet();msg(t("ghostTook").replace("{n}",g));
+}
+function eggPick(k){
+  S.eg=S.eg||[];if(S.eg.includes(k))return;S.eg.push(k);tone(520,.08);
+  if(S.eg.length===5){if(S.eg.join()===EGG.join()){S.eg=[];solve("egg");return}buzz();tease("bad");S.eg=[];save();renderSheet();msg(t("eggWrong"));return}
+  save();renderSheet();
+}
 let telBusy=false,cheatN=0,cheatT=0;
 function cheat(){
   const f=S.f;
@@ -670,6 +757,8 @@ function solve(p){
   if(p==="fuse")f.power=1;
   if(p==="music"){f.music=1;f.key312=1}
   if(p==="tiles")f.tiles=1;
+  if(["hanoi","nim","sudo"].includes(p))f["u_"+p]=1;
+  if(p==="egg")f.egg=1;
   if(p==="scale"){f.scale=1;f.ckey=1}
   if(p==="cab"){f.cab=1;f.mkey=1}
   if(p==="slide")f.portrait=1;
@@ -684,7 +773,8 @@ function spot(v){
   switch(v){
     case "register":case "safe":openSheet("safe");break;
     case "portrait":toast(t("portrait"));break;
-    case "clock":toast(t("clock"));break;
+    case "clock":if(allK())openSheet("egg");else toast(t("clock"));break;
+    case "hanoi":case "nim":case "sudo":openSheet(v);break;
     case "mirror":toast(t("mirror"));break;
     case "service":go("fuse");break;
     case "stairs":go("salon");break;
@@ -704,7 +794,8 @@ function spot(v){
     case "toKitchen":go("kitchen");break;
     case "cab":openSheet("cab");break;
     case "paint":openSheet("slide");break;
-    default:if(v.startsWith("k_")){const k=v.slice(2);S.k=S.k||{};S.k[k]=1;keepCur=k;chime();render();openSheet("keep")}
+    default:if(v.startsWith("d_"))toast(t(v));
+      else if(v.startsWith("c_")){const k=v.slice(2);S.k=S.k||{};if(S.k[k]){toast(t("nothing"));break}S.k[k]=1;keepCur=k;chime();render();openSheet("keep")}
   }
 }
 
@@ -726,6 +817,12 @@ document.addEventListener("click",e=>{
   else if(a==="reset"){S.li.cur=S.li.init.slice();S.li.moves=0;save();renderSheet()}
   else if(a==="cheat"){const n=Date.now();cheatN=n-cheatT<1500?cheatN+1:1;cheatT=n;if(cheatN>=5){cheatN=0;cheat()}}
   else if(a==="journal")openSheet("journal");
+  else if(a==="peg")peg(+v);
+  else if(a==="hreset"){const n=S.ha.n;S.ha={n,p:[[...Array(n)].map((_,i)=>n-i),[],[]],m:0};hanSel=-1;save();renderSheet()}
+  else if(a==="take")take(+v);
+  else if(a==="cell"){const {n,v:vv}=S.su;vv[+v]=(vv[+v]+1)%(n+1);tone(500,.04,"square");if(sudoOk()){solve("sudo");return}save();renderSheet()}
+  else if(a==="egg")eggPick(v);
+  else if(a==="ereset"){S.eg=[];save();renderSheet()}
   else if(a==="listen")play();
   else if(a==="morse")morse();
   else if(a==="card")flipCard(+v);
