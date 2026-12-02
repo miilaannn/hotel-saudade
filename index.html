@@ -156,9 +156,15 @@ s{color:#8a2a22}
 .nb .rd{font-size:16px;line-height:24px;margin-top:6px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#2b1b11;border:1px solid var(--brass);padding:10px 16px;border-radius:10px;width:max-content;max-width:min(90vw,520px);text-align:center;transition:.25s;z-index:30}
 #toast.show{opacity:1;transform:translate(-50%,0)}
+.glint{fill:#fff6d0;pointer-events:none;animation:tw 2.8s ease-in-out infinite}
+@keyframes tw{0%,70%,100%{opacity:0}80%{opacity:1}}
+.jl{border-top:1px solid var(--line);margin-top:14px;padding-top:6px}
+.jl h3{margin:6px 0;color:var(--brass);font-size:17px}
+.keep{display:flex;gap:12px;align-items:flex-start;margin:10px 0;padding:10px 12px;background:#f4ecd8;color:#3a2a1a;border-radius:4px;font-size:16px}
+.keep svg{flex:none;width:40px;height:40px}
 .flick{animation:fl 5s infinite}
 @keyframes fl{0%,44%,48%,53%,100%{opacity:1}46%{opacity:.15}51%{opacity:.35}}
-@media(prefers-reduced-motion:reduce){.flick,.dot,.disp.bad,main.fade,.sh{animation:none}.tile svg{transition:none}}
+@media(prefers-reduced-motion:reduce){.glint{animation:none;opacity:.8}.flick,.dot,.disp.bad,main.fade,.sh{animation:none}.tile svg{transition:none}}
 </style>
 </head>
 <body>
@@ -185,6 +191,15 @@ pt:{title:"Hotel Saudade",tagline:"Fechado desde 1987. Esta noite, uma carta tro
 Object.assign(L.fr,{s_kitchen:"Cuisine",s_cellar:"Cave",toKitchen:"Cuisine →",toService:"↩ Local",toKitchenUp:"↑ Cuisine",cellar:"Cave",t_tel:"Le télégraphe",t_kdoor:"La porte de la cuisine",t_scale:"La balance",t_cab:"L’armoire à vins",t_slide:"Le portrait d’Amélia",noPowerTel:"Le télégraphe est muet. Il n’y a pas de courant.",telIntro:"Le vieux télégraphe s’allume et répète le même message en morse, encore et encore.",telPlay:"Recevoir le message",tape:"Bande imprimée :",chart:"Tableau morse des chiffres",h_tel:["Chaque chiffre est une suite de 5 signaux : courts (·) et longs (−).","Note les signaux sur un papier pendant l’écoute, puis compare avec le tableau. Une pause plus longue sépare deux chiffres."],kdoorIntro:"Un cadenas à molettes retient la porte de la cuisine. Un mot y est collé : « Le télégraphe connaît le code. »",kdoorWrong:"Le cadenas résiste.",h_kdoor:["Le code arrive par le télégraphe, sur le comptoir de la réception (il faut du courant)."],opened:"La porte s’ouvre en grinçant.",scaleIntro:"Sur la table : une vieille balance et la recette d’Amélia. Chaque ligne est une pesée. Trouve le poids demandé pour ouvrir la boîte à épices.",h_scale:["Compare deux lignes : ce qui change entre elles explique la différence de poids.","Trouve un premier poids, puis remplace-le partout, une inconnue à la fois.","Attention : la multiplication se fait avant l’addition."],scaleWrong:"La boîte à épices reste fermée.",scaleWin:"Clic. Dans la boîte à épices : une clé en fer marquée « Cave », et une fiche de recette.",l5:"Mes pastéis de nata étaient célèbres jusqu’à Porto. Le secret ? La patience. Il t’en faudra aussi, en bas.",i_ckey:"Clé de la cave",trapLocked:"Une trappe cadenassée dans le sol.",cabIntro:"Une armoire à vins fermée par un cadenas à {n} chiffres (de 1 à {m}, jamais deux fois le même). À chaque essai, la serrure répond : ● bon chiffre bien placé, ○ bon chiffre mal placé.",mmBad:"{n} chiffres de 1 à {m}, sans répétition.",tries:"Essais",h_mm:["● = bon chiffre à la bonne place. ○ = bon chiffre, mauvaise place.","Fais d’abord des essais qui testent plusieurs chiffres d’un coup, puis déplace-les un par un pour trouver leur place."],cabWin:"L’armoire s’ouvre. Derrière les bouteilles poussiéreuses : une grosse clé en laiton, et une lettre.",l6:"Le vin de 1951, l’année de notre mariage. Cette clé ouvre la grande porte. L’ordre des chiffres, je l’ai caché derrière mon portrait, au salon.",i_mkey:"Clé maîtresse",slideIntro:"Derrière le grand portrait d’Amélia, un coffret de cartes-souvenirs, toutes retournées. Retrouve toutes les paires.",h_slide:["Retiens bien chaque carte retournée, même quand la paire est ratée.","Retourne d’abord une carte inconnue : si tu as déjà vu sa jumelle, va la chercher."],slideWin:"Toutes les paires sont trouvées. Le fond du coffret se soulève, avec ces mots d’une écriture fine :",plaque:"Plaque de la porte",rusty:"La plaque est rongée par la rouille. On devine seulement : « … dans l’ordre de ce que j’aimais ».",noMkey:"La grande serrure est fermée à clé. Le cadenas à chiffres ne suffira pas.",backPortrait:"Coffret du portrait",o_kit:"Ouvre la porte de la cuisine (dans le local électrique) : le télégraphe de la réception connaît le code.",o_scale:"Résous la recette de la balance, en cuisine.",o_cab:"Ouvre l’armoire à vins de la cave.",o_por:"Retrouve les paires de souvenirs derrière le portrait du salon.",h_door:["Il te faut la clé maîtresse (cave) et l’ordre écrit dans le coffret du portrait (salon).","Chante = musique, habille les murs = azulejo, ouvre = clé, éclaire = lumière. Chiffres romains : I = 1, II = 2, IV = 4, VII = 7, IX = 9."]});
 Object.assign(L.en,{s_kitchen:"Kitchen",s_cellar:"Cellar",toKitchen:"Kitchen →",toService:"↩ Fuse room",toKitchenUp:"↑ Kitchen",cellar:"Cellar",t_tel:"The telegraph",t_kdoor:"The kitchen door",t_scale:"The scales",t_cab:"The wine cabinet",t_slide:"Amélia’s portrait",noPowerTel:"The telegraph is dead. There’s no power.",telIntro:"The old telegraph flickers to life and repeats the same Morse message, over and over.",telPlay:"Receive the message",tape:"Printed tape:",chart:"Morse chart for digits",h_tel:["Each digit is a run of 5 signals: short (·) and long (−).","Jot the signals down on paper while listening, then compare with the chart. A longer pause separates two digits."],kdoorIntro:"A dial padlock holds the kitchen door shut. A note is stuck to it: “The telegraph knows the code.”",kdoorWrong:"The padlock holds.",h_kdoor:["The code comes through the telegraph on the reception counter (it needs power)."],opened:"The door creaks open.",scaleIntro:"On the table: an old pair of scales and Amélia’s recipe. Each line is a weighing. Find the requested weight to open the spice box.",h_scale:["Compare two lines: what changes between them explains the difference in weight.","Find one weight first, then substitute it everywhere, one unknown at a time.","Careful: multiplication comes before addition."],scaleWrong:"The spice box stays shut.",scaleWin:"Click. Inside the spice box: an iron key marked “Cellar”, and a recipe card.",l5:"My pastéis de nata were famous all the way to Porto. The secret? Patience. You’ll need some downstairs too.",i_ckey:"Cellar key",trapLocked:"A padlocked trapdoor in the floor.",cabIntro:"A wine cabinet locked by a {n}-digit padlock (digits 1 to {m}, never twice the same). After each try the lock answers: ● right digit in the right place, ○ right digit in the wrong place.",mmBad:"{n} digits from 1 to {m}, no repeats.",tries:"Tries",h_mm:["● = right digit, right place. ○ = right digit, wrong place.","Start with tries that test several digits at once, then move them one by one to find where they go."],cabWin:"The cabinet opens. Behind the dusty bottles: a large brass key, and a letter.",l6:"The 1951 vintage, the year we married. This key opens the main door. The order of the digits, I hid behind my portrait in the salon.",i_mkey:"Master key",slideIntro:"Behind Amélia’s large portrait, a box of keepsake cards, all face down. Find every pair.",h_slide:["Memorise every card you turn over, even on a failed pair.","Flip an unknown card first: if you have already seen its twin, go and get it."],slideWin:"Every pair found. The bottom of the box lifts, with these words in fine handwriting:",plaque:"Door plate",rusty:"The plate is eaten by rust. You can only make out: “… in the order of what I loved”.",noMkey:"The main lock needs a key. The combination alone won’t do.",backPortrait:"Portrait box",o_kit:"Open the kitchen door (in the fuse room): the telegraph at reception knows the code.",o_scale:"Solve the recipe on the kitchen scales.",o_cab:"Open the wine cabinet in the cellar.",o_por:"Find the keepsake pairs behind the portrait in the salon.",h_door:["You need the master key (cellar) and the order written in the box behind the portrait (salon).","Sings = music, dresses the walls = azulejo, opens = key, shines = light. Roman numerals: I = 1, II = 2, IV = 4, VII = 7, IX = 9."]});
 Object.assign(L.pt,{s_kitchen:"Cozinha",s_cellar:"Adega",toKitchen:"Cozinha →",toService:"↩ Máquinas",toKitchenUp:"↑ Cozinha",cellar:"Adega",t_tel:"O telégrafo",t_kdoor:"A porta da cozinha",t_scale:"A balança",t_cab:"O armário dos vinhos",t_slide:"O retrato da Amélia",noPowerTel:"O telégrafo está mudo. Não há corrente.",telIntro:"O velho telégrafo acende-se e repete a mesma mensagem em Morse, vezes sem conta.",telPlay:"Receber a mensagem",tape:"Fita impressa:",chart:"Tabela Morse dos algarismos",h_tel:["Cada algarismo é uma sequência de 5 sinais: curtos (·) e longos (−).","Aponta os sinais num papel enquanto ouves e depois compara com a tabela. Uma pausa mais longa separa dois algarismos."],kdoorIntro:"Um cadeado de rodas prende a porta da cozinha. Tem um bilhete colado: «O telégrafo sabe o código.»",kdoorWrong:"O cadeado não cede.",h_kdoor:["O código chega pelo telégrafo, no balcão da receção (é preciso corrente)."],opened:"A porta abre-se a ranger.",scaleIntro:"Na mesa: uma velha balança e a receita da Amélia. Cada linha é uma pesagem. Descobre o peso pedido para abrir a caixa das especiarias.",h_scale:["Compara duas linhas: o que muda entre elas explica a diferença de peso.","Descobre um primeiro peso e substitui-o em todo o lado, uma incógnita de cada vez.","Atenção: a multiplicação faz-se antes da adição."],scaleWrong:"A caixa das especiarias continua fechada.",scaleWin:"Clique. Dentro da caixa das especiarias: uma chave de ferro com a palavra «Adega», e uma ficha de receita.",l5:"Os meus pastéis de nata eram famosos até ao Porto. O segredo? Paciência. Vais precisar dela lá em baixo.",i_ckey:"Chave da adega",trapLocked:"Um alçapão fechado a cadeado no chão.",cabIntro:"Um armário de vinhos fechado com um cadeado de {n} algarismos (de 1 a {m}, nunca repetidos). A cada tentativa, a fechadura responde: ● algarismo certo no sítio certo, ○ algarismo certo no sítio errado.",mmBad:"{n} algarismos de 1 a {m}, sem repetir.",tries:"Tentativas",h_mm:["● = algarismo certo no sítio certo. ○ = algarismo certo no sítio errado.","Começa com tentativas que testam vários algarismos de uma vez e depois troca-os um a um para descobrir o lugar de cada um."],cabWin:"O armário abre-se. Atrás das garrafas empoeiradas: uma grande chave de latão, e uma carta.",l6:"O vinho de 1951, o ano em que nos casámos. Esta chave abre a porta principal. A ordem dos algarismos, escondi-a atrás do meu retrato, no salão.",i_mkey:"Chave mestra",slideIntro:"Atrás do retrato grande da Amélia, uma caixa de cartas de recordação, todas viradas para baixo. Encontra todos os pares.",h_slide:["Memoriza cada carta que viras, mesmo quando o par falha.","Vira primeiro uma carta desconhecida: se já viste a gémea, vai buscá-la."],slideWin:"Todos os pares encontrados. O fundo da caixa levanta-se, com estas palavras em letra miúda:",plaque:"Placa da porta",rusty:"A placa está comida pela ferrugem. Só se percebe: «… pela ordem do que eu amava».",noMkey:"A fechadura principal precisa de uma chave. O cadeado de algarismos não chega.",backPortrait:"Caixa do retrato",o_kit:"Abre a porta da cozinha (na casa das máquinas): o telégrafo da receção sabe o código.",o_scale:"Resolve a receita da balança, na cozinha.",o_cab:"Abre o armário dos vinhos da adega.",o_por:"Encontra os pares de recordações atrás do retrato do salão.",h_door:["Precisas da chave mestra (adega) e da ordem escrita na caixa atrás do retrato (salão).","Canta = música, veste as paredes = azulejo, abre = chave, ilumina = luz. Números romanos: I = 1, II = 2, IV = 4, VII = 7, IX = 9."]});
+Object.assign(L.fr,{t_keep:"Un souvenir oublié",keepCount:"Souvenirs des clients",journal:"Journal",t_journal:"Ton journal",jLetters:"Lettres d’Amélia",jKeeps:"Souvenirs des clients",l1b:"Mes clients ne sont jamais vraiment partis : chacun a oublié quelque chose ici. Si tu retrouves leurs affaires, ils pourront enfin s’en aller.",endAll:"Tu poses les souvenirs sur le comptoir. Une à une, toutes les fenêtres de l’hôtel s’allument… puis s’éteignent. Cette fois, ils sont tous partis. Amélia aussi.",endSome:"Il reste des souvenirs dans l’hôtel ({k}/{n}). Certains clients attendent encore…",k_glove:"Un gant de dentelle. Étiquette : « C. Mendes, ch. 112 ». Clara attendait un fiancé qui n’est jamais venu. Elle n’a jamais voulu rendre sa chambre.",k_score:"Une partition annotée : « H. Dubois, ch. 507 ». Henri jouait au salon tous les soirs, avec le mari d’Amélia au piano.",k_fan:"Un éventail peint d’azulejos : « L. Faro, ch. 403 ». Lúcia venait chaque novembre depuis trente ans. Cette fois, elle est restée.",k_pipe:"Une pipe encore tiède. « J. Holt, ch. 308 ». James réparait tout dans l’hôtel, même ce qui n’était pas cassé.",k_watch:"Une montre à gousset arrêtée à 3 h 12. « P. Weber, ch. 601 ». Paul avait noté son départ. Puis il l’a barré, à l’encre."});
+Object.assign(L.en,{t_keep:"A forgotten keepsake",keepCount:"Guests’ keepsakes",journal:"Journal",t_journal:"Your journal",jLetters:"Amélia’s letters",jKeeps:"Guests’ keepsakes",l1b:"My guests never really left: each of them forgot something here. If you find their things, they will finally be able to go.",endAll:"You lay the keepsakes on the counter. One by one, every window of the hotel lights up… then goes dark. This time they have all left. Amélia too.",endSome:"Some keepsakes are still in the hotel ({k}/{n}). A few guests are still waiting…",k_glove:"A lace glove. Tag: “C. Mendes, rm 112”. Clara was waiting for a fiancé who never came. She never gave her room back.",k_score:"An annotated score: “H. Dubois, rm 507”. Henri played in the salon every evening, with Amélia’s husband at the piano.",k_fan:"A fan painted with azulejos: “L. Faro, rm 403”. Lúcia came every November for thirty years. This time, she stayed.",k_pipe:"A pipe, still warm. “J. Holt, rm 308”. James fixed everything in the hotel, even what wasn’t broken.",k_watch:"A pocket watch stopped at 3:12. “P. Weber, rm 601”. Paul had written down his departure. Then he crossed it out, in ink."});
+Object.assign(L.pt,{t_keep:"Uma recordação esquecida",keepCount:"Recordações dos hóspedes",journal:"Diário",t_journal:"O teu diário",jLetters:"Cartas da Amélia",jKeeps:"Recordações dos hóspedes",l1b:"Os meus hóspedes nunca partiram de verdade: cada um esqueceu aqui alguma coisa. Se encontrares as coisas deles, vão finalmente poder ir embora.",endAll:"Pousas as recordações no balcão. Uma a uma, todas as janelas do hotel acendem-se… e depois apagam-se. Desta vez, foram todos embora. A Amélia também.",endSome:"Ainda há recordações no hotel ({k}/{n}). Alguns hóspedes continuam à espera…",k_glove:"Uma luva de renda. Etiqueta: «C. Mendes, qto. 112». A Clara esperava um noivo que nunca chegou. Nunca quis entregar o quarto.",k_score:"Uma partitura anotada: «H. Dubois, qto. 507». O Henri tocava no salão todas as noites, com o marido da Amélia ao piano.",k_fan:"Um leque pintado de azulejos: «L. Faro, qto. 403». A Lúcia vinha todos os novembros há trinta anos. Desta vez, ficou.",k_pipe:"Um cachimbo ainda morno. «J. Holt, qto. 308». O James consertava tudo no hotel, até o que não estava avariado.",k_watch:"Um relógio de bolso parado às 3h12. «P. Weber, qto. 601». O Paul tinha anotado a partida. Depois riscou-a, a tinta."});
+const KEEP={easy:["glove","score","fan"],normal:["glove","score","fan","pipe"],hard:["glove","score","fan","pipe","watch"]};
+const KDRAW={glove:'<path d="M3 15l4-9h3l1 5 3-6h2l-1 7 4-3 2 2-6 7H6z" fill="#efe9dc" stroke="#b8a888"/>',score:'<rect x="4" y="3" width="16" height="18" fill="#efe6d2" stroke="#8a7b5e"/><path d="M7 8h10M7 11h10M7 14h10" stroke="#8a7b5e"/><circle cx="10" cy="14" r="1.6" fill="#2a2418"/><path d="M11.5 14V9" stroke="#2a2418"/>',fan:'<path d="M2 18a10 10 0 0 1 20 0z" fill="#3f6fb5" stroke="#dfe6f2"/><path d="M12 18L5 11M12 18V8M12 18l7-7" stroke="#dfe6f2"/>',pipe:'<path d="M3 10h12v3H8c0 4-5 5-5 0z" fill="#5a3a24"/><path d="M15 11h6" stroke="#2b1b11" stroke-width="2"/>',watch:'<circle cx="12" cy="14" r="7" fill="#d2ad5f" stroke="#8c7440"/><circle cx="12" cy="14" r="5" fill="#f4ecd8"/><path d="M12 14l2-3M12 14V10" stroke="#2a2418"/><path d="M12 7V3" stroke="#d2ad5f" stroke-width="2"/>'};
+const keeps=()=>KEEP[S.lvl];
+const kFound=()=>keeps().filter(k=>S.k&&S.k[k]).length;
+function kspot(id,x,y,sz){if(!keeps().includes(id)||(S.k&&S.k[id]))return"";return `<g class="hs" data-act="spot" data-v="k_${id}" role="button" tabindex="0" aria-label="?">${icAt2(id,x,y,sz)}<circle class="glint" cx="${x+sz*.75}" cy="${y+sz*.2}" r="2.2"/><rect x="${x-8}" y="${y-8}" width="${sz+16}" height="${sz+16}" fill="transparent"/></g>`}
+const icAt2=(n,x,y,s)=>`<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 24 24">${KDRAW[n]}</svg>`;
 const TEASE={
 fr:{bad:["Raté mamie !","Faut mettre les lunettes, mamie ?","C’est l’arthrose qui te fait taper à côté ?","Allez mamie, on se concentre.","Tu veux que j’appelle l’infirmière ?","Même à ton âge, ça devrait aller plus vite…"],good:["Bien joué la cougar !","Pas mal pour une ancienne !","L’expérience paie, mamie !","La cougar a encore des réflexes !","Respect aux anciennes !"],win:"Bravo la cougar, t’es libre !",opt:"Mode taquin",optD:"Petites piques sur ton âge"},
 en:{bad:["Missed, granny!","Need your reading glasses, granny?","Is the arthritis making you miss?","Come on granny, focus.","Shall I call the nurse?","Even at your age, that should be quicker…"],good:["Nice one, cougar!","Not bad for an old-timer!","Experience pays off, granny!","The cougar still has reflexes!","Respect your elders!"],win:"Well done, cougar, you’re free!",opt:"Teasing mode",optD:"Little jabs about your age"},
@@ -215,8 +230,8 @@ ring:'<circle cx="12" cy="14" r="6" fill="none" stroke="currentColor" stroke-wid
 crank:'<path d="M5 19l9-9M14 10V5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="19" cy="5" r="2.2" fill="currentColor"/><circle cx="5" cy="19" r="2.6" fill="currentColor"/>'};
 const ic=n=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+IP[n]+'</svg>';
 const icAt=(n,x,y,s,c)=>`<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 24 24" style="color:${c}">${IP[n]}</svg>`;
-const fresh=lang=>({lang,lvl:"normal",view:"start",scene:"lobby",f:{},start:0,end:0,used:0,hardLeft:3,hs:{},li:null,sm:null,tl:null,snd:true,tease:true});
-let S,entry="",sheet=null,sim={pos:0,playing:false,heard:false},ac=null,amb=null,toastT=0;
+const fresh=lang=>({lang,lvl:"normal",view:"start",scene:"lobby",f:{},start:0,end:0,used:0,hardLeft:3,hs:{},li:null,sm:null,tl:null,snd:true,tease:true,k:{}});
+let keepCur="glove",S,entry="",sheet=null,sim={pos:0,playing:false,heard:false},ac=null,amb=null,toastT=0;
 try{const s=JSON.parse(localStorage.getItem("hotel-saudade-3"));if(s&&s.f&&L[s.lang])S=s}catch(e){}
 if(!S){const n=(navigator.language||"pt").slice(0,2);S=fresh(L[n]?n:"pt")}
 if(S.view!=="win")S.view="start";
@@ -263,7 +278,7 @@ function bag(){
   if(f.mkey)items.push(["key","i_mkey"]);
   const notes=[["safe","key"],["power","bulb"],["music","note"],["tiles","tile"]].filter(([k])=>f[k]).map(([,s])=>"<p>"+frag(s)+"</p>").join("")+(f.portrait?'<p class="rd"><b>'+t("backPortrait")+" :</b> "+t("riddle")+"</p>"+(E()?'<p class="ics">'+ic("note")+ic("tile")+ic("key")+ic("bulb")+"</p>":""):"");
   return '<div class="bag"><div class="inv"><h3>'+t("inv")+'</h3><div class="chips">'+(items.map(([i,k])=>'<span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true">'+IP[i]+"</svg>"+t(k)+"</span>").join("")||'<span class="e">'+t("empty")+"</span>")
-  +'</div></div><div class="nb"><h3>'+t("nb")+"</h3>"+(notes||'<p class="e">'+t("empty")+"</p>")+"</div></div>";
+  +'</div><p class="small" style="text-align:left;margin-top:10px">'+t("keepCount")+" : <b>"+kFound()+" / "+keeps().length+'</b></p><button class="btn wide" data-act="journal">'+t("journal")+'</button></div><div class="nb"><h3>'+t("nb")+"</h3>"+(notes||'<p class="e">'+t("empty")+"</p>")+"</div></div>";
 }
 function letter(...ps){return '<div class="letter">'+ps.map(p=>"<p>"+p+"</p>").join("")+'<p class="sig">— A.</p></div>'}
 function plaque(){return '<div class="plaque"><small>'+t("plaque")+"</small><p>"+t("rusty")+"</p></div>"}
@@ -306,6 +321,7 @@ function sLobby(){
   +hs("tel",t("t_tel"),`<rect x="228" y="146" width="30" height="12" rx="2" fill="#3b4341" stroke="#9aa39f"/><path d="M234 146l14-7" stroke="#d2ad5f" stroke-width="2.5" stroke-linecap="round"/><circle cx="252" cy="152" r="2.5" fill="${f.power?"#f2a43a":"#555"}"/>`,[222,138,44,22])+dot(243,140,f.power&&!f.kitchen)
   +hs("register","register",`<path d="M172 157l24-7 24 7-24 4z" fill="#efe6d2" stroke="#8a7b5e"/><path d="M196 150v11" stroke="#8a7b5e"/>`,[164,136,64,26])+dot(196,148,!f.safe)
   +hs("front",t("exitDoor"),`<path d="M300 215V100a27 27 0 0 1 54 0V215Z" fill="#2b1b11" stroke="#d2ad5f" stroke-width="2"/><path d="M327 73V215" stroke="#120b07" stroke-width="2"/><rect x="314" y="116" width="26" height="14" fill="#d2ad5f"/><circle cx="321" cy="162" r="2.6" fill="#d2ad5f"/><circle cx="333" cy="162" r="2.6" fill="#d2ad5f"/>`,[294,64,66,154])+lbl(327,62,t("exitDoor"))+dot(327,123,f.mkey&&f.portrait)
+  +kspot("glove",106,248,20)
   +hs("stairs",t("toSalon"),`<path d="M358 300v-12h8v-12h8v-12h8v-12h8v-12h8v-12h2v72z" fill="#3a2618" stroke="#8c7440"/><path d="M352 258l48-66" stroke="#d2ad5f" stroke-width="3"/><path d="M360 247v40M376 225v40M392 203v40" stroke="#8c7440" stroke-width="2"/>`,[346,180,54,120])+lbl(396,176,t("toSalon"),"end"),t("s_lobby"));
 }
 function sFuse(){
@@ -316,6 +332,7 @@ function sFuse(){
   +`<path d="M200 27V60" stroke="#111" stroke-width="2"/><circle cx="200" cy="69" r="9" fill="${p?"#fff3c4":"#3a403e"}"${p?' filter="url(#gl)"':""}/>`
   +hs("box",t("t_fuse"),`<rect x="140" y="82" width="120" height="140" rx="4" fill="#6b7572" stroke="#2a302e" stroke-width="3"/><rect x="148" y="90" width="104" height="124" fill="#59625f"/><path d="M200 108l15 26h-30z" fill="#e3c13a" stroke="#2a2a1a"/><path d="M200 117v9M200 129v1" stroke="#2a2a1a" stroke-width="2.5"/><circle cx="238" cy="200" r="5" fill="${p?"#7fbf8e":"#c9483f"}"/>`,[134,76,132,152])+dot(250,90,!p)
   +hs("toolbox",t("t_toolbox"),`<rect x="52" y="222" width="76" height="34" rx="3" fill="#a33a32" stroke="#5a1c17" stroke-width="2"/>`+(f.crank?`<path d="M52 222l8-14h60l8 14z" fill="#7a2a24"/>`:`<rect x="50" y="216" width="80" height="8" rx="2" fill="#c24a40"/><path d="M78 216v-8h24v8" fill="none" stroke="#2a302e" stroke-width="3"/>`),[44,198,92,64])+dot(90,214,!f.crank)
+  +kspot("pipe",150,254,20)
   +hs("toLobby",t("toLobby"),`<rect x="8" y="100" width="46" height="150" fill="#171d1b" stroke="#4a5552" stroke-width="2"/><circle cx="46" cy="178" r="2.5" fill="#8c7440"/>`,[4,96,54,158])+lbl(8,92,t("toLobby"),"start")
   +hs("kdoor",t("toKitchen"),`<rect x="290" y="98" width="58" height="152" fill="#3a2618" stroke="#8c7440" stroke-width="2"/><rect x="298" y="108" width="42" height="56" fill="none" stroke="#5a3d28" stroke-width="2"/>`+(f.kitchen?`<path d="M290 98l-12 8v136l12 8z" fill="#120b07"/>`:`<rect x="334" y="170" width="12" height="14" rx="2" fill="#9aa39f"/><path d="M336 170v-5a4 4 0 0 1 8 0v5" fill="none" stroke="#9aa39f" stroke-width="2"/>`),[284,92,70,162])+lbl(319,88,t("toKitchen"))+dot(319,130,f.power&&!f.kitchen)
   +(p?`<g transform="rotate(-4 320 60)">${icAt("bulb",278,42,26,"#c9483f")}<text x="306" y="64" font-family="Caveat,cursive" font-size="26" font-weight="700" fill="#c9483f">= ${E()?"7":"VII"}</text></g>`:""),t("s_fuse"));
@@ -335,6 +352,7 @@ function sSalon(){
   +H("paint",t("t_slide"),`<g transform="translate(-52 0)"><rect x="236" y="46" width="90" height="84" fill="#8c7440"/><rect x="243" y="53" width="76" height="70" fill="#22324e"/>`+(true?`<path d="M281 64c-14 0-16 12-13 22h26c3-10 1-22-13-22z" fill="#2a1a12"/><circle cx="281" cy="80" r="10" fill="#e0c7a6"/><path d="M259 123c3-18 13-26 22-26s19 8 22 26z" fill="#4a7cc4"/>`:`<path d="M243 76h76M243 99h76M268 53v70M294 53v70" stroke="#8c7440" stroke-width="2"/><circle cx="258" cy="64" r="6" fill="#e0c7a6"/><path d="M296 110h20v13h-20z" fill="#4a7cc4"/><path d="M270 82c6-4 14-4 20 0" stroke="#2a1a12" stroke-width="5"/>`)+"</g>",[178,40,102,96])+(dark?"":dot(229,88,!f.portrait))
   +H("music",t("t_music"),`<rect x="172" y="186" width="36" height="18" rx="2" fill="#6b4630" stroke="#d2ad5f"/><rect x="170" y="180" width="40" height="7" rx="2" fill="#7a5238" stroke="#d2ad5f"/>`+(f.crank&&!f.music?"":`<circle cx="208" cy="195" r="1.8" fill="#d2ad5f"/>`),[156,166,68,50])+(dark?"":dot(190,192,!f.music))
   +H("toRoom",t("toRoom"),`<rect x="350" y="70" width="44" height="145" fill="#2b1b11" stroke="#8c7440" stroke-width="2"/><text x="372" y="96" text-anchor="middle" font-size="12" fill="#d2ad5f" font-family="Limelight,Georgia,serif">312</text><circle cx="384" cy="150" r="2.5" fill="#d2ad5f"/>`,[344,64,56,156])
+  +(dark?"":kspot("score",296,124,20))
   +(dark?`<rect width="400" height="300" fill="#030605" opacity=".93"/>`+lbl(200,150,t("tooDark")):lbl(396,62,t("toRoom"),"end")+dot(372,140,f.music&&!f.tiles))
   +hs("toLobby",t("toLobby"),"",[0,250,130,50])+lbl(10,288,t("toLobby"),"start"),t("s_salon"));
 }
@@ -347,6 +365,7 @@ function sRoom(){
   <path d="M22 200v-64a74 30 0 0 1 148 0v64z" fill="#4a3020" stroke="#8c7440" stroke-width="2"/><rect x="14" y="184" width="164" height="48" rx="6" fill="#d8d0bf"/><rect x="14" y="200" width="164" height="38" rx="4" fill="#3a5a8a"/><rect x="26" y="174" width="52" height="16" rx="7" fill="#efe9dc"/><rect x="94" y="174" width="52" height="16" rx="7" fill="#efe9dc"/><path d="M20 238v12M172 238v12" stroke="#2b1b11" stroke-width="5"/>
   <rect x="252" y="178" width="128" height="10" fill="#6b4630"/><rect x="258" y="188" width="116" height="44" fill="#4a3020"/><path d="M262 232v16M370 232v16" stroke="#2b1b11" stroke-width="5"/><path d="M290 178v-22M340 178v-22" stroke="#8c7440" stroke-width="3"/>`
   +hs("mirror","mirror",`<ellipse cx="315" cy="112" rx="34" ry="44" fill="#8c7440"/><ellipse cx="315" cy="112" rx="28" ry="38" fill="url(#fog)"/><text x="315" y="117" text-anchor="middle" font-family="Caveat,cursive" font-size="15" fill="#5d7176" opacity=".8">saudade</text>`,[278,66,74,92])
+  +kspot("fan",108,184,22)
   +hs("jewel",t("t_tiles"),`<rect x="274" y="164" width="44" height="14" rx="2" fill="#2e1d12" stroke="#d2ad5f"/><rect x="276" y="157" width="40" height="9" rx="2" fill="url(#az)" stroke="#d2ad5f"/>`,[264,146,64,40])+dot(296,166,!f.tiles)
   +hs("toSalon",t("toSalonBack"),"",[0,250,130,50])+lbl(10,288,t("toSalonBack"),"start"),t("s_room"));
 }
@@ -370,15 +389,16 @@ function sCellar(){
   +[[30,200],[70,215],[30,240]].map(([x,y])=>`<ellipse cx="${x+30}" cy="${y}" rx="34" ry="24" fill="#5a3a24" stroke="#2b1b11" stroke-width="2"/><ellipse cx="${x+30}" cy="${y}" rx="14" ry="22" fill="#4a3020"/><path d="M${x+14} ${y-22}v44M${x+46} ${y-22}v44" stroke="#2a2a2a" stroke-width="3"/>`).join("")
   +`<rect x="104" y="152" width="6" height="14" fill="#efe6d2"/><path d="M107 152q-3-6 0-10q3 4 0 10" fill="#ffcf6a" class="flick"/>`
   +`<rect x="226" y="64" width="160" height="186" fill="#2a1d14" stroke="#4a3020" stroke-width="4"/>`+[0,1,2,3,4,5,6].map(r=>[0,1,2,3,4,5,6].map(c=>(r>1&&r<5&&c>1&&c<5)?"":`<circle cx="${240+c*22}" cy="${80+r*24}" r="8" fill="${(r+c)%3?"#1d3a24":"#4a1a20"}" stroke="#0b0b0b" stroke-width="2"/>`).join("")).join("")
+  +kspot("watch",48,158,18)
   +hs("cab",t("t_cab"),`<rect x="272" y="122" width="68" height="72" fill="#3a2618" stroke="#8c7440" stroke-width="2"/><path d="M306 122v72" stroke="#1a100a" stroke-width="2"/><rect x="298" y="150" width="16" height="18" rx="2" fill="#9aa39f"/><path d="M301 150v-5a5 5 0 0 1 10 0v5" fill="none" stroke="#9aa39f" stroke-width="2"/>`,[266,116,80,84])+dot(306,158,!f.cab)
   +hs("toKitchen",t("toKitchenUp"),`<path d="M150 30v222M184 30v222" stroke="#6b4630" stroke-width="5"/>`+[0,1,2,3,4,5,6,7].map(i=>`<path d="M150 ${48+i*27}h34" stroke="#6b4630" stroke-width="4"/>`).join(""),[140,20,54,236])+lbl(167,18+12,t("toKitchenUp")),t("s_cellar"));
 }
 const SCENES={lobby:sLobby,fuse:sFuse,salon:sSalon,room:sRoom,kitchen:sKitchen,cellar:sCellar};
 
-function facade(open){
+function facade(open,all){
   let w="";
   for(let r=0;r<4;r++)for(let c=0;c<5;c++){
-    const x=94+c*46,y=96+r*44,lit=(r===1&&c===3)||(open&&r===0&&c===2),broken=(r===2&&c===0)||(r===0&&c===4);
+    const x=94+c*46,y=96+r*44,lit=all||(r===1&&c===3)||(open&&r===0&&c===2),broken=(r===2&&c===0)||(r===0&&c===4);
     w+=`<path d="M${x} ${y+32}V${y+12}a13 12 0 0 1 26 0V${y+32}Z" fill="${lit?"#f2c86b":"#081110"}" stroke="#8c7440" stroke-width="1.5"${lit?' class="flick" filter="url(#gl)"':""}/>`;
     if(broken)w+=`<path d="M${x+3} ${y+14}l9 9 5-6 6 10" fill="none" stroke="#3b5a52" stroke-width="1.2"/>`;
   }
@@ -403,7 +423,7 @@ function viewScene(){
   +'<div class="scene">'+SCENES[S.scene]()+'</div><p class="tap">'+t("tap")+"</p>"+bag()+"</section>";
 }
 function viewWin(){
-  return '<section class="win"><div class="pic">'+facade(true)+"</div><h1>"+t("win")+'</h1>'+'<p class="lede" style="color:var(--brass);font-weight:600">'+TEASE[S.lang].win+"</p>"+'<p class="lede">'+t("winText").replace("{t}",fmt(elapsed())).replace("{h}",S.used)+"</p>"+letter(t("epilogue")).replace('<p class="sig">— A.</p>',"")+"<p>"+t(S.lvl)+'</p><button class="btn pri wide" data-act="again">'+t("again")+"</button></section>";
+  return '<section class="win"><div class="pic">'+facade(true,kFound()===keeps().length)+"</div><h1>"+t("win")+'</h1>'+'<p class="lede" style="color:var(--brass);font-weight:600">'+TEASE[S.lang].win+"</p>"+'<p class="lede">'+t("winText").replace("{t}",fmt(elapsed())).replace("{h}",S.used)+"</p>"+(kFound()===keeps().length?letter(t("endAll")):letter(t("epilogue"))+'<p class="small">'+t("endSome").replace("{k}",kFound()).replace("{n}",keeps().length)+"</p>").replace('<p class="sig">— A.</p>',"")+"<p>"+t(S.lvl)+'</p><button class="btn pri wide" data-act="again">'+t("again")+"</button></section>";
 }
 
 /* ---------- sheets ---------- */
@@ -419,7 +439,7 @@ function sheetBody(id){
   if(id==="safe"){
     const led='<div class="ledger"><h3>'+t("ledger")+'</h3><div class="scroll"><table><thead><tr><th>'+t("h_g")+'</th><th class="n">'+t("h_r")+"</th><th>"+t("h_a")+"</th><th>"+t("h_d")+"</th></tr></thead><tbody>"
     +REG[S.lvl].map(([nm,rm,a,d,st])=>"<tr><td>"+nm+(st?" ★":"")+'</td><td class="n">'+rm+"</td><td>"+date(a)+"</td><td>"+(d===0?"—":d<0?"<s>"+date(-d)+"</s>":date(d))+"</td></tr>").join("")
-    +"</tbody></table></div>"+(S.lvl==="hard"?"<small>"+t("staff")+"</small>":"")+"</div>"+letter(t("l1"),t(S.lvl==="hard"?"clueHard":"clue"));
+    +"</tbody></table></div>"+(S.lvl==="hard"?"<small>"+t("staff")+"</small>":"")+"</div>"+letter(t("l1"),t("l1b"),t(S.lvl==="hard"?"clueHard":"clue"));
     return led+(f.safe?reward(t("safeWin"),"key",["fuse","i_fuse"]):'<p class="lede" style="margin-top:14px">'+t("safeLbl")+"</p>"+keypad(CODE[S.lvl].length)+hints("safe"));
   }
   if(id==="fuse"){
@@ -428,6 +448,13 @@ function sheetBody(id){
     const n=CFG[S.lvl].n;
     return '<p class="lede">'+t("fuseIntro")+'</p><div class="panel" style="--n:'+n+'">'+S.li.cur.map((v,i)=>'<button class="bulb'+(v?" on":"")+'" data-act="bulb" data-v="'+i+'" aria-label="'+(i+1)+'" aria-pressed="'+!!v+'"></button>').join("")
     +'</div><div class="row"><span>'+t("moves")+": <b>"+S.li.moves+'</b></span><button class="btn" data-act="reset">'+t("reset")+"</button></div>"+hints("fuse");
+  }
+  if(id==="keep")return '<div class="keep">'+icAt2(keepCur,0,0,40).replace(/x="0" y="0" /,"")+"<p style=\"margin:0\">"+t("k_"+keepCur)+'</p></div><p class="small">'+t("keepCount")+" : <b>"+kFound()+" / "+keeps().length+"</b></p>";
+  if(id==="journal"){
+    const Ls=[["l1",f.l1,["l1","l1b"]],["l2",f.crank,["l2"]],["l3",f.music,["l3"]],["l4",f.tiles,["l4"]],["l5",f.scale,["l5"]],["l6",f.cab,["l6"]]].filter(x=>x[1]);
+    const Ks=keeps().filter(k=>S.k[k]);
+    return '<div class="jl"><h3>'+t("jLetters")+" ("+Ls.length+" / 6)</h3>"+(Ls.map(([,,ps])=>letter(...ps.map(t))).join("")||'<p class="e">'+t("empty")+"</p>")
+      +'</div><div class="jl"><h3>'+t("jKeeps")+" ("+Ks.length+" / "+keeps().length+")</h3>"+(Ks.map(k=>'<div class="keep">'+icAt2(k,0,0,40).replace(/x="0" y="0" /,"")+"<p style=\"margin:0\">"+t("k_"+k)+"</p></div>").join("")||'<p class="e">'+t("empty")+"</p>")+"</div>";
   }
   if(id==="toolbox")return reward(t("toolbox"),null,["crank","i_crank"],letter(t("l2")));
   if(id==="music"){
@@ -470,7 +497,7 @@ function sheetBody(id){
   }
   return "";
 }
-const TITLE={safe:"t_safe",fuse:"t_fuse",toolbox:"t_toolbox",music:"t_music",tiles:"t_tiles",door:"t_door",tel:"t_tel",kdoor:"t_kdoor",scale:"t_scale",cab:"t_cab",slide:"t_slide"};
+const TITLE={keep:"t_keep",journal:"t_journal",safe:"t_safe",fuse:"t_fuse",toolbox:"t_toolbox",music:"t_music",tiles:"t_tiles",door:"t_door",tel:"t_tel",kdoor:"t_kdoor",scale:"t_scale",cab:"t_cab",slide:"t_slide"};
 function renderSheet(){
   const w=$("#sheet");
   if(!sheet){w.classList.remove("open");document.body.style.overflow="";return}
@@ -483,6 +510,7 @@ function openSheet(id){
   if(id==="fuse"&&S.f.fuse&&!S.li)genLights();
   if(id==="music"&&S.f.crank&&(!S.sm||typeof S.sm[0]==="number"))genSim();
   if(id==="tiles"&&!S.tl)genTiles();
+  if(id==="safe")S.f.l1=1;
   if((id==="tel"||id==="kdoor")&&!S.tg)S.tg=Array.from({length:CFG[S.lvl].tg},()=>1+rnd(9)).join("");
   if(id==="scale"&&!S.sc)genScale();
   if(id==="cab"&&!S.mm)genMM();
@@ -595,7 +623,7 @@ let telBusy=false,cheatN=0,cheatT=0;
 function cheat(){
   const f=S.f;
   if(sheet==="tel"){toast(S.tg);return}
-  if(sheet==="toolbox")return;
+  if(sheet==="toolbox"||sheet==="keep"||sheet==="journal")return;
   if(sheet==="fuse")f.fuse=1;
   if(sheet==="music")f.crank=1;
   if(sheet==="door")f.mkey=f.portrait=1;
@@ -676,6 +704,7 @@ function spot(v){
     case "toKitchen":go("kitchen");break;
     case "cab":openSheet("cab");break;
     case "paint":openSheet("slide");break;
+    default:if(v.startsWith("k_")){const k=v.slice(2);S.k=S.k||{};S.k[k]=1;keepCur=k;chime();render();openSheet("keep")}
   }
 }
 
@@ -696,6 +725,7 @@ document.addEventListener("click",e=>{
   else if(a==="bulb"){tog(S.li.cur,+v,CFG[S.lvl].n);S.li.moves++;tone(660,.05,"square");if(S.li.cur.every(Boolean))solve("fuse");else{save();renderSheet()}}
   else if(a==="reset"){S.li.cur=S.li.init.slice();S.li.moves=0;save();renderSheet()}
   else if(a==="cheat"){const n=Date.now();cheatN=n-cheatT<1500?cheatN+1:1;cheatT=n;if(cheatN>=5){cheatN=0;cheat()}}
+  else if(a==="journal")openSheet("journal");
   else if(a==="listen")play();
   else if(a==="morse")morse();
   else if(a==="card")flipCard(+v);
